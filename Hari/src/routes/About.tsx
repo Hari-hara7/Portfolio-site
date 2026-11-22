@@ -99,7 +99,7 @@ const AboutRoute: React.FC = () => {
               Engineering web experiences with clarity and purpose.
             </h1>
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed max-w-2xl mb-8">
-              I am Hariharanath, a 3rd year Computer Science student at NMAMIT. My work is concentrated on building responsive, resilient web platforms with TypeScript, Next.js, and modern database backends.
+              I am Hariharanath, a final-year Computer Science student at NMAMIT. My work is concentrated on building responsive, resilient web platforms with TypeScript, Next.js, and modern database backends.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a

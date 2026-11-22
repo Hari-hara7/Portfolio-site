@@ -27,7 +27,7 @@ const Chatbot = () => {
     projects: "Flagship projects include Querify AI (Natural Language to SQL), SynapseDB (Hybrid Vector Search), AgroConnect (Agri marketplace), and Academic Pal (2.7K+ users).",
     experience: "Hari has interned as an SDE at BlueStock and Web Dev Intern at ThunderTribes, and won 1st Place at SAP Hackfest.",
     contact: "You can email Hari directly at hariharanath247@gmail.com or visit the /contact page.",
-    about: "Hari is a 3rd-year B.Tech CSE student at NMAMIT specializing in full-stack web applications and systems.",
+    about: "Hari is a final-year B.Tech CSE student at NMAMIT specializing in full-stack web applications and systems.",
   };
 
   const actionButtons = [

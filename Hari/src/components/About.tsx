@@ -59,7 +59,7 @@ const About: React.FC = () => {
                 Engineering with clarity and craftsmanship.
               </h3>
               <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-4">
-                I am a computer science student specializing in Full-Stack Development at NMAMIT. My journey is rooted in curiosity for how things work under the hood — from browser rendering engines to distributed database transactions.
+                I am a final-year computer science student specializing in Full-Stack Development at NMAMIT. My journey is rooted in curiosity for how things work under the hood — from browser rendering engines to distributed database transactions.
               </p>
               <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
                 Rather than relying on noisy gradients or superfluous motion, I advocate for high-contrast typography, strict layout grids, and fast execution. Every pixel and endpoint serves an explicit purpose.

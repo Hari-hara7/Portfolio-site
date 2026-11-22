@@ -58,7 +58,7 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-lg text-neutral-400 max-w-2xl leading-relaxed mb-8"
             >
-              Hi, I’m <span className="text-white font-medium">Hariharanath</span>. A 3rd Year CSE student specializing in modern web ecosystems, scalable backend systems, and clean architectural design.
+              Hi, I’m <span className="text-white font-medium">Hariharanath</span>. A final-year CSE student specializing in modern web ecosystems, scalable backend systems, and clean architectural design.
             </motion.p>
 
             {/* Primary & Secondary Action Buttons */}
