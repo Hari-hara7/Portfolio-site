@@ -60,13 +60,19 @@ const AboutRoute: React.FC = () => {
       degree: "B.Tech in Computer Science & Engineering (Full Stack)",
       institution: "NMAM Institute of Technology (NMAMIT)",
       period: "2022 - 2026",
-      score: "Specializing in Full Stack Systems & Scalable Architectures",
+      score: "CGPA: 7.31 (as of 6th Sem) • Specializing in Full Stack Systems & Scalable Architectures",
     },
     {
-      degree: "Pre-University Education (Science)",
-      institution: "PU College",
+      degree: "Intermediate (11th & 12th) - MPC",
+      institution: "Sri Chaitanya College, Tirupati",
       period: "2020 - 2022",
-      score: "Physics, Chemistry, Mathematics, Computer Science",
+      score: "Score: 94.1% • Mathematics, Physics, Chemistry",
+    },
+    {
+      degree: "Secondary School Certificate (Class 10)",
+      institution: "Roots Public School, Ananthapuram",
+      period: "2019 - 2020",
+      score: "Score: 99.50%",
     },
   ];
 
@@ -81,7 +87,7 @@ const AboutRoute: React.FC = () => {
   return (
     <div className="min-h-screen bg-black bg-texture-dots text-white pt-24 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        
+
         {/* Breadcrumb / Top Tag */}
         <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 mb-6">
           <Link to="/" className="hover:text-white transition-colors">HOME</Link>
@@ -197,7 +203,7 @@ const AboutRoute: React.FC = () => {
 
         {/* Education & Hobbies Grid */}
         <div className="py-16 grid lg:grid-cols-2 gap-8 border-b border-neutral-800">
-          
+
           {/* Education */}
           <div>
             <div className="flex items-center gap-2 mb-6">
