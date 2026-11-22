@@ -1,204 +1,159 @@
 import React from 'react';
-import { FaReact,  FaGithub, FaGitAlt } from 'react-icons/fa';
-import { SiTailwindcss, SiFramer, SiTypescript, SiVite, SiFirebase, SiVercel, } from 'react-icons/si';
-import { SiExpress, SiPostgresql, SiPrisma, SiGraphql, SiApollographql, SiNodedotjs, SiNodemon,SiJavascript,SiRender } from "react-icons/si";
-import { motion } from 'framer-motion';
-import { ScrollProgress } from "../components/magicui/scroll-progress";
-
-import { BorderBeam } from "../components/magicui/border-beam";
-
-
-import { FaExternalLinkAlt } from 'react-icons/fa';
+import { FaReact, FaGithub, FaGitAlt } from 'react-icons/fa';
+import { SiTailwindcss, SiFramer, SiTypescript, SiVite, SiFirebase, SiVercel } from 'react-icons/si';
+import { SiExpress, SiPostgresql, SiPrisma, SiGraphql, SiApollographql, SiNodedotjs, SiJavascript, SiRender } from "react-icons/si";
+import { Link } from 'react-router-dom';
 
 const PortfolioOverview: React.FC = () => {
+  const stackItems = [
+    { name: "React 18", icon: <FaReact className="text-3xl text-neutral-300" />, role: "UI Framework" },
+    { name: "Vite 7", icon: <SiVite className="text-3xl text-neutral-300" />, role: "Build Tool" },
+    { name: "TypeScript", icon: <SiTypescript className="text-3xl text-neutral-300" />, role: "Type Safety" },
+    { name: "Tailwind CSS", icon: <SiTailwindcss className="text-3xl text-neutral-300" />, role: "Styling Engine" },
+    { name: "Framer Motion", icon: <SiFramer className="text-3xl text-neutral-300" />, role: "Transitions" },
+    { name: "Firebase", icon: <SiFirebase className="text-3xl text-neutral-300" />, role: "Auth / Firestore" },
+    { name: "Node.js", icon: <SiNodedotjs className="text-3xl text-neutral-300" />, role: "Runtime" },
+    { name: "Express", icon: <SiExpress className="text-3xl text-neutral-300" />, role: "REST Backend" },
+    { name: "PostgreSQL", icon: <SiPostgresql className="text-3xl text-neutral-300" />, role: "Relational DB" },
+    { name: "Prisma", icon: <SiPrisma className="text-3xl text-neutral-300" />, role: "ORM Client" },
+    { name: "GraphQL", icon: <SiGraphql className="text-3xl text-neutral-300" />, role: "API Schema" },
+    { name: "Apollo", icon: <SiApollographql className="text-3xl text-neutral-300" />, role: "Client / Cache" },
+  ];
+
   return (
-    <section id="portfolio-overview" className="bg-dark-900 text-white py-16 px-6">
-        <ScrollProgress className="fixed top-0 left-0 w-full h-1 bg-cyan-500 z-50" />
-      <div className="max-w-6xl mx-auto space-y-12">
-
-        <motion.h2
-          className="text-3xl sm:text-4xl font-bold text-center bg-gradient-to-r from-pink-500 to-yellow-500 text-transparent bg-clip-text mt-10"
-          initial={{ y: -50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          Portfolio Overview
-        </motion.h2>
-
-        <div className="space-y-6">
-          <h3 className="text-2xl font-semibold text-center text-gradient bg-gradient-to-r from-cyan-400 to-blue-500">
-            Tech Stack Used
-          </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
-            <div>
-              <FaReact className="text-cyan-400 text-5xl mx-auto" />
-              <p className="mt-2">React</p>
-            </div>
-            <div>
-              <SiVite className="text-white text-5xl mx-auto" />
-              <p className="mt-2">Vite</p>
-            </div>
-            <div>
-              <SiTypescript className="text-blue-500 text-5xl mx-auto" />
-              <p className="mt-2">TypeScript</p>
-            </div>
-            <div>
-              <SiTailwindcss className="text-cyan-500 text-5xl mx-auto" />
-              <p className="mt-2">TailwindCSS</p>
-            </div>
-            <div>
-              <SiFramer className="text-pink-400 text-5xl mx-auto" />
-              <p className="mt-2">Framer Motion</p>
-            </div>
-            <div>
-              <SiFirebase className="text-yellow-500 text-5xl mx-auto" />
-              <p className="mt-2">Firebase</p>
-            </div>
-            <div>
-      <SiJavascript className="text-yellow-400 text-6xl mx-auto" />
-      <p className="mt-2">JavaScript</p>
-    </div>
-            <div>
-            <SiNodedotjs className="text-green-500 text-6xl mx-auto" />
-            <p className="mt-2">Node.js</p>
-          </div>
-          <div>
-            <SiExpress className="text-gray-300 text-6xl mx-auto" />
-            <p className="mt-2">Express.js</p>
-          </div>
-          <div>
-            <SiPostgresql className="text-blue-500 text-6xl mx-auto" />
-            <p className="mt-2">PostgreSQL</p>
-          </div>
-          <div>
-            <SiPrisma className="text-gray-500 text-6xl mx-auto" />
-            <p className="mt-2">Prisma</p>
-          </div>
-          <div>
-            <SiGraphql className="text-pink-500 text-6xl mx-auto" />
-            <p className="mt-2">GraphQL</p>
-          </div>
-          <div>
-            <SiApollographql className="text-purple-400 text-6xl mx-auto" />
-            <p className="mt-2">Apollo Server</p>
-          </div>
-          <div>
-            <SiPostgresql className="text-blue-400 text-6xl mx-auto" />
-            <p className="mt-2">Neon DB</p>
-          </div>
-          <div>
-            <SiNodedotjs className="text-green-400 text-6xl mx-auto" />
-            <p className="mt-2">Node.js</p>
-          </div>
-          <div>
-            <SiNodemon className="text-green-500 text-6xl mx-auto" />
-            <p className="mt-2">Nodemon</p>
-          </div>
-          </div>
+    <div className="min-h-screen bg-black bg-texture-dots text-white pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Breadcrumb */}
+        <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 mb-6">
+          <Link to="/" className="hover:text-white transition-colors">HOME</Link>
+          <span>/</span>
+          <span className="text-neutral-300">ARCHITECTURE</span>
         </div>
-        <div className="space-y-6 mt-16 flex flex-col items-center">
-      <h3 className="text-3xl font-semibold text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500">
-        Deployment
-      </h3>
-      <div className="relative w-full max-w-3xl p-[1px] rounded-lg overflow-hidden">
-        <BorderBeam duration={8} size={400} />
-        <div className="relative bg-dark-800 p-6 rounded-lg shadow-lg border border-gray-600">
-          <h4 className="text-xl font-medium mb-4 text-white">Where It's Deployed</h4>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
-            <div>
-              <FaGithub className="text-gray-300 text-6xl mx-auto" />
-              <p className="mt-2 text-white">GitHub</p>
-            </div>
 
-            <div>
-              <FaGitAlt className="text-gray-300 text-6xl mx-auto" />
-              <p className="mt-2 text-white">Git</p>
-            </div>
-
-            <div>
-              <SiVercel className="text-white text-6xl mx-auto" />
-              <p className="mt-2 text-white">Vercel</p>
-            </div>
-
-           
-            <div>
-              <SiRender className="text-white text-6xl mx-auto" />
-              <p className="mt-2 text-white">Render</p>  
-            </div>
-          </div>
-          <p className="mt-4 text-gray-300">
-            The frontend is deployed on Vercel, while the backend is hosted on Render for reliable server-side execution. Git is used for version control, and GitHub stores the code.
+        {/* Page Header */}
+        <div className="pb-12 border-b border-neutral-800">
+          <span className="px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-400 inline-block mb-4">
+            SYSTEM ARCHITECTURE
+          </span>
+          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white">
+            Portfolio Tech Stack & Design Specs
+          </h1>
+          <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-xl">
+            A comprehensive breakdown of the architectural choices, libraries, styling patterns, and deployment pipelines powering this website.
           </p>
         </div>
-      </div>
-    </div>
-    <div className="space-y-6">
-      <h3 className="text-2xl font-semibold text-center text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-red-500">
-        Performance Report
-      </h3>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div className="relative p-[1px] rounded-lg overflow-hidden">
-          <BorderBeam duration={8} size={200} />
-          <div className="relative bg-dark-800 p-10 rounded-lg shadow-lg border border-gray-600">
-            <h4 className="text-xl font-medium mb-4 text-white">Core Web Vitals</h4>
-            <ul className="space-y-2 text-white">
-              <li>LCP (Largest Contentful Paint): <span className="text-green-400">9.1s</span></li>
-              <li>FID (First Input Delay): <span className="text-green-400">Less than 100ms</span></li>
-              <li>CLS (Cumulative Layout Shift): <span className="text-green-400">0</span></li>
-            </ul>
+
+        {/* Tech Stack Grid */}
+        <div className="pt-12">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Core Technologies Used
+            </h2>
+            <span className="text-xs font-mono text-neutral-500">
+              {stackItems.length} Core Modules
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {stackItems.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-xl bg-neutral-950/70 border border-neutral-800 hover:border-neutral-700 transition-colors flex items-center gap-4"
+              >
+                <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800">
+                  {item.icon}
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-white">
+                    {item.name}
+                  </h3>
+                  <p className="text-xs font-mono text-neutral-500">
+                    {item.role}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="relative p-[1px] rounded-lg overflow-hidden">
-          <BorderBeam duration={8} size={100} />
-          <div className="relative bg-dark-800 p-6 rounded-lg shadow-lg border border-gray-600">
-            <h4 className="text-xl font-medium mb-4 text-white">Lighthouse Scores</h4>
-            <ul className="space-y-2 text-white">
-              <li>Performance: <span className="text-green-400">28%</span></li>
-              <li>Accessibility: <span className="text-green-400">88%</span></li>
-              <li>SEO: <span className="text-green-400">82%</span></li>
-              <li>Best Practices: <span className="text-green-400">77%</span></li>
-            </ul>
+        {/* Deployment & Infrastructure Bento */}
+        <div className="pt-16 grid lg:grid-cols-12 gap-6">
+          
+          {/* Deployment Bento */}
+          <div className="lg:col-span-6 p-6 sm:p-8 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+            <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block mb-3">
+              DEPLOYMENT & CI/CD
+            </span>
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Continuous Delivery & Edge Hosting
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-6">
+              The front-end client is hosted on Vercel Edge Network for rapid global CDN caching, while database entities and backend APIs are orchestrated through Prisma and serverless instances.
+            </p>
+
+            <div className="grid grid-cols-4 gap-3 text-center">
+              <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800">
+                <SiVercel className="text-2xl mx-auto text-white mb-1.5" />
+                <span className="text-[10px] font-mono text-neutral-400 block">Vercel Edge</span>
+              </div>
+              <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800">
+                <SiRender className="text-2xl mx-auto text-white mb-1.5" />
+                <span className="text-[10px] font-mono text-neutral-400 block">Render API</span>
+              </div>
+              <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800">
+                <FaGithub className="text-2xl mx-auto text-white mb-1.5" />
+                <span className="text-[10px] font-mono text-neutral-400 block">GitHub VCS</span>
+              </div>
+              <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800">
+                <FaGitAlt className="text-2xl mx-auto text-white mb-1.5" />
+                <span className="text-[10px] font-mono text-neutral-400 block">Git Flow</span>
+              </div>
+            </div>
           </div>
+
+          {/* Design Philosophy Bento */}
+          <div className="lg:col-span-6 p-6 sm:p-8 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+            <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block mb-3">
+              DESIGN STANDARDS
+            </span>
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Classic Monochrome & Architectural Grid
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-6">
+              Designed according to current minimalist software trends: deep pitch-black foundations, tactile micro-textures, 1px neutral-800 gray borders, crisp solid white buttons, and clean typographic hierarchies.
+            </p>
+
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800">
+                <span className="text-sm font-bold font-mono text-white block">#000000</span>
+                <span className="text-[10px] font-mono text-neutral-400">Pure Black</span>
+              </div>
+              <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800">
+                <span className="text-sm font-bold font-mono text-white block">#262626</span>
+                <span className="text-[10px] font-mono text-neutral-400">Gray Borders</span>
+              </div>
+              <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800">
+                <span className="text-sm font-bold font-mono text-white block">#FFFFFF</span>
+                <span className="text-[10px] font-mono text-neutral-400">White Buttons</span>
+              </div>
+            </div>
+          </div>
+
         </div>
+
+        {/* Back Link */}
+        <div className="mt-14 flex justify-center">
+          <Link
+            to="/"
+            className="px-6 py-3 rounded-lg bg-white text-black font-medium text-sm hover:bg-neutral-200 transition-colors shadow-sm"
+          >
+            Return to Homepage
+          </Link>
+        </div>
+
       </div>
     </div>
-        <div className="space-y-6">
-          <h3 className="text-2xl font-semibold text-center text-gradient bg-gradient-to-r from-purple-500 to-pink-500">
-            About This Repository
-          </h3>
-          <p className="text-gray-300">
-            This portfolio is a showcase of my skills, projects, and achievements. It’s built with a focus on performance, accessibility, and a smooth user experience. The source code is open and available for review.
-          </p>
-          <ul className="list-disc ml-5 space-y-2 text-gray-300">
-            <li>Interactive UI with animations powered by Framer Motion.</li>
-            <li>Optimized for SEO and performance using Lighthouse recommendations.</li>
-            <li>Responsive design using TailwindCSS for a modern, mobile-first approach.</li>
-            <li>Deployed on Vercel for fast, scalable hosting.</li>
-          </ul>
-          <div className="flex gap-6 mt-4 justify-center">
-            <a
-              href="https://github.com/Hari-hara7/Portfolio-site.git"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center px-6 py-3 bg-gray-700 text-white rounded-md hover:bg-gray-600 transition"
-            >
-              <FaGithub className="mr-2" />
-              GitHub Repo
-            </a>
-            <a
-              href="https://hariharanath.is-cod.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-               className="flex items-center px-6 py-3 bg-gradient-to-r from-teal-500 to-indigo-500 text-white rounded-md hover:from-indigo-500 hover:to-teal-500 transition duration-300 ease-in-out"
-            >
-              <FaExternalLinkAlt className="mr-2" />
-              Live Demo
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 };
 

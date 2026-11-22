@@ -1,9 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaTwitter, FaPaperPlane, FaUser } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi";
-const Contact = () => {
-  const [scrollY, setScrollY] = useState(0);
+import React, { useState } from "react";
+import { FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub, FaPaperPlane } from "react-icons/fa";
+
+const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -12,14 +10,8 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
-  
-  const formEndpoint = 'https://usebasin.com/f/6bfedd3896c1';
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const formEndpoint = 'https://usebasin.com/f/6bfedd3896c1';
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -50,319 +42,201 @@ const Contact = () => {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus("idle"), 3000);
+      setTimeout(() => setSubmitStatus("idle"), 4000);
     }
   };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 12,
-      }
-    }
-  };
-
-  const floatingAnimation = {
-    animate: {
-      y: [0, -20, 0],
-      transition: {
-        duration: 3,
-        ease: "easeInOut",
-        repeat: Infinity,
-      }
-    }
-  };
-
-  const contactInfo = [
-    {
-      icon: <FaEnvelope className="text-2xl" />,
-      title: "Email",
-      value: "hariharanath247@gmail.com",
-      link: "mailto:hariharanath247@gmail.com",
-      color: "text-red-400"
-    },
-    {
-      icon: <FaPhone className="text-2xl" />,
-      title: "Phone",
-      value: "+91 7989777877",
-      link: "tel:+918217517569",
-      color: "text-green-400"
-    },
-    {
-      icon: <FaMapMarkerAlt className="text-2xl" />,
-      title: "Location",
-      value: "Karkala, India",
-      link: "https://maps.google.com/?q=Bangalore,India",
-      color: "text-blue-400"
-    }
-  ];
-
-  const socialLinks = [
-    {
-      icon: <FaLinkedin className="text-xl" />,
-      name: "LinkedIn",
-      url: "https://www.linkedin.com/in/hari-hara-nath-a13583282/",
-      color: "text-blue-500"
-    },
-    {
-      icon: <FaGithub className="text-xl" />,
-      name: "GitHub",
-      url: "https://github.com/Hari-hara7",
-      color: "text-gray-400"
-    },
-   
-  ];
 
   return (
-    <section id="contact" className="relative min-h-screen overflow-hidden bg-black">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        {/* Grid Pattern */}
-        <div 
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.5) 1px, transparent 0)`,
-            backgroundSize: '50px 50px',
-            transform: `translateY(${scrollY * 0.5}px)`
-          }}
-        />
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-black bg-texture-dots border-t border-neutral-800">
+      <div className="max-w-7xl mx-auto">
         
-        {/* Floating Particles */}
-        <div className="absolute inset-0">
-          {[...Array(25)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-cyan-400 rounded-full opacity-60"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -100, 0],
-                opacity: [0.6, 0.2, 0.6],
-                scale: [1, 1.5, 1],
-              }}
-              transition={{
-                duration: 3 + Math.random() * 2,
-                repeat: Infinity,
-                delay: Math.random() * 2,
-              }}
-            />
-          ))}
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-16 pb-6 border-b border-neutral-800">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-2">
+              06 // Communication
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans">
+              Get in Touch
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-neutral-400 max-w-md">
+            Whether for employment inquiries, freelance commissions, or technical consultation.
+          </p>
         </div>
 
-        {/* Gradient Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500/30 rounded-full filter blur-3xl opacity-70 animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-500/30 rounded-full filter blur-3xl opacity-70 animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/20 rounded-full filter blur-3xl opacity-50 animate-pulse" style={{ animationDelay: '2s' }} />
-      </div>
+        {/* Content Bento: Left Info + Right Form */}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Column: Contact Cards */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="p-6 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block mb-4">
+                DIRECT CHANNELS
+              </span>
 
-      {/* Main Content */}
-      <div className="relative z-10 py-16 px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          className="max-w-7xl mx-auto"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {/* Header Section */}
-          <div className="text-center mb-16">
-            {/* Status Badge */}
-            <motion.div 
-              variants={itemVariants}
-              className="inline-flex items-center px-4 py-2 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-medium mb-8 backdrop-blur-sm"
-            >
-              <FaEnvelope className="mr-2" />
-              Let's Connect 
-            </motion.div>
+              <div className="space-y-4">
+                <a
+                  href="mailto:hariharanath247@gmail.com"
+                  className="flex items-start gap-4 p-4 rounded-xl bg-neutral-900/60 border border-neutral-800 hover:border-neutral-700 transition-colors group"
+                >
+                  <div className="p-3 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-300 group-hover:text-white transition-colors">
+                    <FaEnvelope size={16} />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono text-neutral-400 block">EMAIL ADDRESS</span>
+                    <span className="text-sm sm:text-base font-medium text-white group-hover:underline">
+                      hariharanath247@gmail.com
+                    </span>
+                  </div>
+                </a>
 
-            {/* Main Heading */}
-            <motion.div variants={itemVariants}>
-              <motion.h2
-                className="text-5xl sm:text-6xl lg:text-7xl font-bold font-orbitron leading-tight mb-8"
-                {...floatingAnimation}
-              >
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">
-                  Get In Touch
-                </span>
-              </motion.h2>
-            </motion.div>
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-neutral-900/60 border border-neutral-800">
+                  <div className="p-3 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-300">
+                    <FaMapMarkerAlt size={16} />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono text-neutral-400 block">LOCATION</span>
+                    <span className="text-sm sm:text-base font-medium text-white">
+                      Karnataka, India (Available Worldwide Remote)
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto"
-            >
-              Have a project in mind? Let's collaborate and create something amazing together.
-              I'm always open to discussing new opportunities and innovative ideas.
-            </motion.p>
+            {/* Socials Card */}
+            <div className="p-6 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block mb-4">
+                VERIFIED PROFILES
+              </span>
+
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href="https://github.com/Hari-hara7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors"
+                >
+                  <FaGithub size={18} />
+                  <span className="text-xs font-mono">GitHub</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/hari-hara-nath-a13583282/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors"
+                >
+                  <FaLinkedin size={18} />
+                  <span className="text-xs font-mono">LinkedIn</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Main Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Information */}
-            <motion.div variants={itemVariants} className="space-y-8">
-              <h3 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-8 font-orbitron">
-               Contact Information
-              </h3>
-              
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <motion.a
-                    key={index}
-                    href={info.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.02, x: 10 }}
-                    className="group flex items-center p-6 bg-black/40 backdrop-blur-sm border border-white/10 rounded-2xl hover:border-cyan-500/50 transition-all duration-300"
-                  >
-                    <div className={`${info.color} mr-4 group-hover:scale-110 transition-transform duration-300`}>
-                      {info.icon}
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-semibold text-white font-orbitron">{info.title}</h4>
-                      <p className="text-gray-400 font-Quattrocento">{info.value}</p>
-                    </div>
-                  </motion.a>
-                ))}
-              </div>
+          {/* Right Column: Contact Form */}
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+            <h3 className="text-xl font-semibold text-white tracking-tight mb-2">
+              Send a Message
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-400 mb-6">
+              Messages are delivered directly to my personal inbox. Typical turnaround is under 24 hours.
+            </p>
 
-              {/* Social Links */}
-              <div className="mt-8">
-                <h4 className="text-xl font-bold text-white mb-4 font-orbitron">Follow Me</h4>
-                <div className="flex space-x-4">
-                  {socialLinks.map((social, index) => (
-                    <motion.a
-                      key={index}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      className={`flex items-center justify-center w-12 h-12 bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl hover:border-cyan-500/50 transition-all duration-300 ${social.color}`}
-                    >
-                      {social.icon}
-                    </motion.a>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Contact Form */}
-            <motion.div variants={itemVariants}>
-              <h3 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-8 font-orbitron">
-                💬 Send Message
-              </h3>
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2 font-orbitron">Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none transition-all duration-300"
-                      placeholder="Your Name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2 font-orbitron">Email</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none transition-all duration-300"
-                      placeholder="your.email@example.com"
-                    />
-                  </div>
-                </div>
-                
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2 font-orbitron">Subject</label>
+                  <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+                    Your Name *
+                  </label>
                   <input
                     type="text"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleInputChange}
+                    name="name"
                     required
-                    className="w-full px-4 py-3 bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none transition-all duration-300"
-                    placeholder="Project Discussion"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    placeholder="e.g. Alex Morgan"
+                    className="w-full bg-neutral-900/80 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                   />
                 </div>
-                
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2 font-orbitron">Message</label>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
+                  <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+                    Your Email *
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
                     required
-                    rows={6}
-                    className="w-full px-4 py-3 bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none transition-all duration-300 resize-none"
-                    placeholder="Tell me about your project..."
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    placeholder="alex@domain.com"
+                    className="w-full bg-neutral-900/80 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                   />
                 </div>
-                
-                <motion.button
-                  type="submit"
-                  disabled={isSubmitting}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={`w-full flex items-center justify-center px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 ${
-                    submitStatus === "success" 
-                      ? "bg-gradient-to-r from-green-500 to-emerald-600 text-white"
-                      : submitStatus === "error"
-                      ? "bg-gradient-to-r from-red-500 to-red-600 text-white"
-                      : "bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white hover:shadow-2xl hover:shadow-cyan-500/25"
-                  } ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-2" />
-                      Sending...
-                    </>
-                  ) : submitStatus === "success" ? (
-                    <>
-                      <FaUser className="mr-2" />
-                      Message Sent!
-                    </>
-                  ) : submitStatus === "error" ? (
-                    <>
-                      <FaEnvelope className="mr-2" />
-                      Try Again
-                    </>
-                  ) : (
-                    <>
-                      <FaPaperPlane className="mr-2" />
-                      Send Message
-                      <HiSparkles className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    </>
-                  )}
-                </motion.button>
-              </form>
-            </motion.div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+                  Subject *
+                </label>
+                <input
+                  type="text"
+                  name="subject"
+                  required
+                  value={formData.subject}
+                  onChange={handleInputChange}
+                  placeholder="Software Engineer Role / Project Inquiry"
+                  className="w-full bg-neutral-900/80 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+                  Message *
+                </label>
+                <textarea
+                  name="message"
+                  required
+                  rows={5}
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  placeholder="Detail project specifications, timelines, or role overview..."
+                  className="w-full bg-neutral-900/80 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors resize-none"
+                />
+              </div>
+
+              {submitStatus === "success" && (
+                <div className="p-3.5 rounded-lg bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-mono">
+                  ✓ Message sent successfully. I will get back to you promptly!
+                </div>
+              )}
+
+              {submitStatus === "error" && (
+                <div className="p-3.5 rounded-lg bg-red-950/60 border border-red-800 text-red-300 text-xs font-mono">
+                  ✕ An error occurred while sending. Please email me directly at hariharanath247@gmail.com
+                </div>
+              )}
+
+              {/* White Button */}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white text-black font-semibold text-sm hover:bg-neutral-200 active:scale-[0.98] transition-all disabled:opacity-50 shadow-sm"
+              >
+                {isSubmitting ? (
+                  <span>Dispatching Message...</span>
+                ) : (
+                  <>
+                    <FaPaperPlane size={13} />
+                    <span>Send Message</span>
+                  </>
+                )}
+              </button>
+            </form>
           </div>
-        </motion.div>
+
+        </div>
+
       </div>
     </section>
   );

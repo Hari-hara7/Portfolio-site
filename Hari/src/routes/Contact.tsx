@@ -1,38 +1,25 @@
-import React, { useState, useEffect } from 'react';
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaPhoneAlt, FaEnvelope, FaDiscord, FaMediumM } from 'react-icons/fa';
-import { motion } from 'framer-motion';
-import { FaSpinner } from 'react-icons/fa'; 
-import Chatbot from "./Chatbot"; 
-import TerminalAnimation from './TerminalAnimation'; 
-import { ScrollProgress } from "../components/magicui/scroll-progress";
+import React, { useState } from 'react';
+import { FaGithub, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import Chatbot from "./Chatbot";
 
-const Contact: React.FC = () => {
-  const [showContactPage, setShowContactPage] = useState(false); 
+const ContactRoute: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: '',
-    serviceType: 'General Inquiry',
+    serviceType: 'Full-Stack Development',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowContactPage(true);
-    }, 14000); 
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
+    setFormData(prev => ({
+      ...prev,
       [name]: value,
-    });
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -41,208 +28,231 @@ const Contact: React.FC = () => {
 
     const formEndpoint = 'https://usebasin.com/f/6bfedd3896c1';
 
-    const response = await fetch(formEndpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(formData),
-    });
+    try {
+      const response = await fetch(formEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
 
-    if (response.ok) {
-      setIsSubmitted(true);
-      setIsError(false);
-      setTimeout(() => setIsSubmitted(false), 3000);
-    } else {
+      if (response.ok) {
+        setIsSubmitted(true);
+        setIsError(false);
+        setFormData({ name: '', email: '', message: '', serviceType: 'Full-Stack Development' });
+        setTimeout(() => setIsSubmitted(false), 4000);
+      } else {
+        setIsError(true);
+      }
+    } catch {
       setIsError(true);
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (
-    <section id="contact" className="bg-dark-800 text-white py-20 px-6">
-        <ScrollProgress className="fixed top-0 left-0 w-full h-1 bg-cyan-500 z-50" />
-      {/* Show Terminal Animation first */}
-      {!showContactPage ? (
-        <TerminalAnimation /> 
-      ) : (
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
-         
-          <motion.div
-            className="bg-dark-800 p-6 md:p-8 rounded-lg shadow-xl"
-            initial={{ y: 100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 1 }}
-          >
-            <motion.h2
-              className="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-yellow-500 mb-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1 }}
-            >
-              Get In Touch
-            </motion.h2>
-            <p className="text-gray-300 mb-6 text-sm md:text-base">
-              We'd love to hear from you! Whether you have questions, need help with a project, or just want to say hello. Fill out the form below, and I'll get back to you as soon as possible.
+    <div className="min-h-screen bg-black bg-texture-dots text-white pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Breadcrumb */}
+        <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 mb-6">
+          <Link to="/" className="hover:text-white transition-colors">HOME</Link>
+          <span>/</span>
+          <span className="text-neutral-300">CONTACT</span>
+        </div>
+
+        {/* Page Header */}
+        <div className="pb-12 border-b border-neutral-800">
+          <span className="px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-400 inline-block mb-4">
+            INITIATE DIALOGUE
+          </span>
+          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white">
+            Let's Build Something Exceptional.
+          </h1>
+          <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-xl">
+            Available for software engineering roles, hackathon partnerships, and custom web product development.
+          </p>
+        </div>
+
+        {/* Grid Container */}
+        <div className="grid lg:grid-cols-12 gap-8 pt-12">
+          
+          {/* Left Info Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="p-6 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+              <h3 className="text-base font-semibold text-white mb-4">
+                Contact Information
+              </h3>
+              
+              <div className="space-y-4 text-sm">
+                <a
+                  href="mailto:hariharanath247@gmail.com"
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 hover:border-neutral-700 transition-colors"
+                >
+                  <FaEnvelope className="text-neutral-400 mt-1" />
+                  <div>
+                    <span className="text-xs font-mono text-neutral-400 block">EMAIL</span>
+                    <span className="text-white font-medium">hariharanath247@gmail.com</span>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800">
+                  <FaMapMarkerAlt className="text-neutral-400 mt-1" />
+                  <div>
+                    <span className="text-xs font-mono text-neutral-400 block">BASE LOCATION</span>
+                    <span className="text-white font-medium">Karnataka, India</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Availability Box */}
+            <div className="p-6 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="text-xs font-mono text-neutral-300 font-semibold">CURRENT AVAILABILITY</span>
+              </div>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Actively seeking summer 2025/2026 internships and new graduate Software Engineer (SDE-1) positions.
+              </p>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-3">
+              <a
+                href="https://github.com/Hari-hara7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 text-xs font-mono transition-colors"
+              >
+                <FaGithub size={16} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/hari-hara-nath-a13583282/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 text-xs font-mono transition-colors"
+              >
+                <FaLinkedin size={16} />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Form Column */}
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+            <h3 className="text-xl font-semibold text-white tracking-tight mb-2">
+              Send an Inquiry
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-400 mb-6">
+              Fill in your details below and I'll respond as soon as possible.
             </p>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-gray-300">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full p-3 mt-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-cyan-400 focus:outline-none"
-                  required
-                />
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Alex Chen"
+                    className="w-full bg-neutral-900/80 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+                    Your Email *
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="alex@company.com"
+                    className="w-full bg-neutral-900/80 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                  />
+                </div>
               </div>
+
               <div>
-                <label htmlFor="email" className="block text-gray-300">
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full p-3 mt-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-cyan-400 focus:outline-none"
-                  required
-                />
-              </div>
-              <div>
-                <label htmlFor="serviceType" className="block text-gray-300">
-                  Type of Service
+                <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+                  Service / Topic Interest
                 </label>
                 <select
-                  id="serviceType"
                   name="serviceType"
                   value={formData.serviceType}
                   onChange={handleChange}
-                  className="w-full p-3 mt-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-cyan-400 focus:outline-none"
+                  className="w-full bg-neutral-900/80 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-neutral-500 transition-colors"
                 >
-                  <option value="General Inquiry">General Inquiry</option>
-                  <option value="Development">Development</option>
-                  <option value="Design">Design</option>
-                  <option value="Consultation">Consultation</option>
+                  <option value="Full-Stack Development">Full-Stack Web Engineering</option>
+                  <option value="Frontend & UI Architecture">Frontend & UI Architecture</option>
+                  <option value="Internship / Full-time Role">Internship / Full-time Opportunity</option>
+                  <option value="Hackathon / Collaboration">Hackathon / Collaboration</option>
+                  <option value="General Technical Question">General Technical Question</option>
                 </select>
               </div>
+
               <div>
-                <label htmlFor="message" className="block text-gray-300">
-                  Your Message
+                <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+                  Message *
                 </label>
                 <textarea
-                  id="message"
                   name="message"
+                  required
+                  rows={5}
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full p-3 mt-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-cyan-400 focus:outline-none"
-                  rows={6}
-                  required
+                  placeholder="Tell me about what you are building..."
+                  className="w-full bg-neutral-900/80 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors resize-none"
                 />
               </div>
-              <motion.button
+
+              {isSubmitted && (
+                <div className="p-3.5 rounded-lg bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs font-mono">
+                  ✓ Message transmitted successfully. Thank you!
+                </div>
+              )}
+
+              {isError && (
+                <div className="p-3.5 rounded-lg bg-red-950/60 border border-red-800 text-red-300 text-xs font-mono">
+                  ✕ An error occurred. Please contact directly via email.
+                </div>
+              )}
+
+              {/* White Button */}
+              <button
                 type="submit"
-                className="w-full p-3 bg-gradient-to-r from-pink-500 to-cyan-400 text-white font-semibold rounded-md hover:bg-gradient-to-l"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                 disabled={isLoading}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white text-black font-semibold text-sm hover:bg-neutral-200 active:scale-[0.98] transition-all disabled:opacity-50 shadow-sm"
               >
                 {isLoading ? (
-                  <FaSpinner className="animate-spin mx-auto" />
+                  <span>Sending Message...</span>
                 ) : (
-                  'Send Message'
+                  <>
+                    <FaPaperPlane size={13} />
+                    <span>Send Message</span>
+                  </>
                 )}
-              </motion.button>
-              {isSubmitted && !isError && (
-                <p className="text-green-500 mt-4 text-center">
-                  Message sent successfully!
-                </p>
-              )}
-              {isError && (
-                <p className="text-red-500 mt-4 text-center">
-                  Something went wrong, please try again.
-                </p>
-              )}
+              </button>
             </form>
-          </motion.div>
+          </div>
 
-        
-          <motion.div
-            className="flex flex-col justify-center items-start space-y-4"
-            initial={{ y: 100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.6, duration: 1 }}
-          >
-            <h3 className="text-2xl font-semibold text-gradient mb-4">
-              Contact Info
-            </h3>
-            <p className="text-gray-300 mb-4 text-sm md:text-base">
-              Prefer reaching out directly? Below you'll find all my contact details. Feel free to call, email, or connect with me on social media.
-            </p>
-            <div className="text-gray-300 space-y-2 text-sm md:text-base">
-              <p className="flex items-center">
-                <FaPhoneAlt className="mr-2 text-cyan-400" />
-                <a href="tel:+7989777877" className="hover:text-pink-500">
-                  7989777877
-                </a>
-              </p>
-              <p className="flex items-center">
-                <FaEnvelope className="mr-2 text-cyan-400" />
-                <a href="mailto:Hariharanath247@gmail.com" className="hover:text-pink-500">
-                  Hariharanath247@gmail.com
-                </a>
-              </p>
-              <p className="flex items-center">
-                <FaEnvelope className="mr-2 text-cyan-400" />
-                <a href="mailto:nnm23cs256@nmamit.in" className="hover:text-pink-500">
-                  nnm23cs256@nmamit.in
-                </a>
-              </p>
-            </div>
-            <div className="mt-4 flex gap-4">
-              {['github', 'linkedin', 'twitter', 'instagram', 'discord', 'medium'].map((social) => (
-                <a
-                  key={social}
-                  href={
-                    social === 'discord'
-                      ? 'https://discord.gg/Xn8uyh4Js'
-                      : social === 'medium'
-                      ? 'https://medium.com/@hariharanath247'
-                      : social === 'github'
-                      ? 'https://github.com/Hari-hara7'
-                      : social === 'linkedin'
-                      ? 'https://www.linkedin.com/in/hari-hara-nath-a13583282/'
-                      : social === 'twitter'
-                      ? 'https://x.com/Hariharana70309?t=Ib05QY4zN8F41MsLHAix5Q&s=09'
-                      : social === 'instagram'
-                      ? 'https://instagram.com/hari_hara_nath77'
-                      : ''
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-cyan-400 hover:text-pink-500 text-2xl transition duration-300"
-                >
-                  {social === 'github' && <FaGithub />}
-                  {social === 'linkedin' && <FaLinkedin />}
-                  {social === 'twitter' && <FaTwitter />}
-                  {social === 'instagram' && <FaInstagram />}
-                  {social === 'discord' && <FaDiscord />}
-                  {social === 'medium' && <FaMediumM />}
-                </a>
-              ))}
-            </div>
-          </motion.div>
         </div>
-      )}
+
+      </div>
+
       <Chatbot />
-    </section>
+    </div>
   );
 };
 
-export default Contact;
+export default ContactRoute;

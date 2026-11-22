@@ -1,189 +1,123 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { HiSparkles } from 'react-icons/hi';
-import { CheckCircle } from 'lucide-react';
+import { Check, ArrowRight, Code2, Database, Layout, Sparkles } from "lucide-react";
 
 const About: React.FC = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 12,
-      }
-    }
-  };
-
-  const floatingAnimation = {
-    animate: {
-      y: [0, -20, 0],
-      transition: {
-        duration: 3,
-        ease: "easeInOut",
-        repeat: Infinity,
-      }
-    }
-  };
+  const highlights = [
+    {
+      icon: <Code2 className="w-5 h-5 text-neutral-300" />,
+      title: "Full-Stack Web Engineering",
+      desc: "Architecting end-to-end applications using React, Next.js 15, Node.js, and TypeScript with rigorous typing.",
+    },
+    {
+      icon: <Database className="w-5 h-5 text-neutral-300" />,
+      title: "Database & Backend Systems",
+      desc: "Designing resilient schema structures with PostgreSQL, Prisma, NeonDB, and MongoDB for performant queries.",
+    },
+    {
+      icon: <Layout className="w-5 h-5 text-neutral-300" />,
+      title: "Classic & Minimalist UI/UX",
+      desc: "Creating high-contrast, distraction-free interfaces with Tailwind CSS and responsive layout systems.",
+    },
+    {
+      icon: <Sparkles className="w-5 h-5 text-neutral-300" />,
+      title: "AI Integration & Workflows",
+      desc: "Integrating LLM reasoning, vector search, and automated workflows into production-ready web products.",
+    },
+  ];
 
   return (
-    <section id="about" className="relative min-h-screen overflow-hidden bg-black">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        {/* Grid Pattern */}
-        <div 
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.5) 1px, transparent 0)`,
-            backgroundSize: '50px 50px',
-            transform: `translateY(${scrollY * 0.5}px)`
-          }}
-        />
+    <section id="about" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-black bg-texture-grid border-t border-neutral-800">
+      <div className="max-w-7xl mx-auto">
         
-        {/* Floating Particles */}
-        <div className="absolute inset-0">
-          {[...Array(20)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-cyan-400 rounded-full opacity-60"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -100, 0],
-                opacity: [0.6, 0.2, 0.6],
-                scale: [1, 1.5, 1],
-              }}
-              transition={{
-                duration: 3 + Math.random() * 2,
-                repeat: Infinity,
-                delay: Math.random() * 2,
-              }}
-            />
-          ))}
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-16 pb-6 border-b border-neutral-800">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-2">
+              01 // Profile
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans">
+              About & Philosophy
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-neutral-400 max-w-md">
+            Bridging conceptual design with production code, prioritizing speed, clean architecture, and timeless usability.
+          </p>
         </div>
 
-        {/* Gradient Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500/30 rounded-full filter blur-3xl opacity-70 animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-500/30 rounded-full filter blur-3xl opacity-70 animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/20 rounded-full filter blur-3xl opacity-50 animate-pulse" style={{ animationDelay: '2s' }} />
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 flex items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          className="max-w-7xl mx-auto text-center"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* Status Badge */}
-          <motion.div 
-            variants={itemVariants}
-            className="inline-flex items-center px-4 py-2 rounded-full mt-6 bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-medium mb-8 backdrop-blur-sm"
-          >
-            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-2 mt-4" />
-            Get to know me better! 
-          </motion.div>
-
-          {/* Main Heading */}
-          <motion.div variants={itemVariants}>
-            <motion.h2
-              className="text-5xl sm:text-6xl lg:text-7xl font-bold font-orbitron leading-tight mb-8"
-              {...floatingAnimation}
-            >
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">
-                About Me
+        {/* Bento Grid */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          
+          {/* Big Story Card */}
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-neutral-950/70 border border-neutral-800 flex flex-col justify-between">
+            <div>
+              <span className="px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-300 inline-block mb-4">
+                BACKGROUND
               </span>
-            </motion.h2>
-          </motion.div>
-
-          {/* Content Grid */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-10"
-          >
-            <div className="grid lg:grid-cols-2 gap-12 items-start text-left">
-              
-              <div className="space-y-6 bg-black/40 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none p-6 md:p-0 rounded-2xl border border-white/10 md:border-none">
-                <h3 className="text-2xl sm:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 font-orbitron">
-                  Who Am I?
-                </h3>
-                <p className="text-lg text-gray-300 leading-relaxed font-Quattrocento">
-                  I am a passionate developer with a love for creating innovative
-                  and engaging web experiences. With a background in Web development, I specialize in building dynamic and responsive
-                  applications using modern technologies.
-                </p>
-                <p className="text-lg text-gray-300 leading-relaxed font-Quattrocento">
-                  Outside of work, I enjoy exploring technology trends, playing games, or hiking.
-                </p>
-              </div>
-
-              <div className="space-y-6 bg-black/40 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none p-6 md:p-0 rounded-2xl border border-white/10 md:border-none">
-                <h3 className="text-2xl sm:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-orbitron">
-                  What I Do
-                </h3>
-                <p className="text-lg text-gray-300 leading-relaxed font-Quattrocento">
-                  I focus on creating seamless user experiences through clean and
-                  efficient code. My expertise includes:
-                </p>
-                <ul className="space-y-3 text-gray-300 font-Quattrocento">
-                  <li className="flex items-center">
-                    <CheckCircle className="w-5 h-5 text-cyan-400 mr-3" />
-                    <span className="text-lg">Full-Stack Development with Next.js & React</span>
-                  </li>
-                  <li className="flex items-center">
-                    <CheckCircle className="w-5 h-5 text-blue-400 mr-3" />
-                    <span className="text-lg">PostgreSQL & MongoDB Database Architecture</span>
-                  </li>
-            
-             
-                  <li className="flex items-center">
-                    <CheckCircle className="w-5 h-5 text-purple-400 mr-3" />
-                    <span className="text-lg">Modern UI/UX with TypeScript & Tailwind</span>
-                  </li>
-                </ul>
-              </div>
+              <h3 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-4">
+                Engineering with clarity and craftsmanship.
+              </h3>
+              <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-4">
+                I am a computer science student specializing in Full-Stack Development at NMAMIT. My journey is rooted in curiosity for how things work under the hood — from browser rendering engines to distributed database transactions.
+              </p>
+              <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
+                Rather than relying on noisy gradients or superfluous motion, I advocate for high-contrast typography, strict layout grids, and fast execution. Every pixel and endpoint serves an explicit purpose.
+              </p>
             </div>
-          </motion.div>
 
-          {/* Action Button */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-16 flex justify-center"
+            <div className="pt-8 mt-6 border-t border-neutral-850 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
+                <span className="w-2 h-2 rounded-full bg-white inline-block"></span>
+                <span>BASED IN KARNATAKA, INDIA</span>
+              </div>
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-white hover:text-neutral-300 transition-colors"
+              >
+                Detailed Story & Credentials
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Highlights Cards */}
+          <div className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            {highlights.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-xl bg-neutral-950/60 border border-neutral-800 hover:border-neutral-700 transition-all duration-200 group"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 group-hover:border-neutral-600 transition-colors">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h4 className="text-sm sm:text-base font-semibold text-white mb-1">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+
+        {/* Action Row */}
+        <div className="mt-12 flex justify-center">
+          <Link
+            to="/about"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-black font-medium text-sm hover:bg-neutral-200 active:scale-[0.98] transition-all shadow-sm"
           >
-            <Link
-              to="/about"
-              className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white transition-all duration-300 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl hover:from-cyan-600 hover:to-blue-700 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/25 backdrop-blur-sm"
-            >
-              Learn More
-              <HiSparkles className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </Link>
-          </motion.div>
-        </motion.div>
+            <span>Read Full Journey & Experience</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
       </div>
     </section>
   );

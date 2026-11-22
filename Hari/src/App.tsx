@@ -17,7 +17,7 @@ import BlogPage from './pages/BlogPage';
 import CreateBlogPage from './pages/CreateBlogPage';
 
 const client = new ApolloClient({
-  uri: import.meta.env.VITE_GRAPHQL_API,
+  uri: import.meta.env.VITE_GRAPHQL_API || 'http://localhost:4000/graphql',
   cache: new InMemoryCache(),
 });
 
@@ -25,19 +25,18 @@ const App: React.FC = () => {
   return (
     <ApolloProvider client={client}>
       <Router>
-        <div className="bg-bg text-white min-h-screen">
+        <div className="bg-black text-white min-h-screen selection:bg-white selection:text-black">
           <Navbar />
-         
           <main>
             <Routes>
-              <Route path="/guestbook" element={<Guestbook />} />
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/work" element={<Work />} />
               <Route path="/skills" element={<Skills />} />
               <Route path="/achievements" element={<Achievements />} />
               <Route path="/collaboration" element={<Collaboration />} />
-              <Route path="/work" element={<Work />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/guestbook" element={<Guestbook />} />
               <Route path="/PortfolioOverview" element={<PortfolioOverview />} />
               <Route path="/display" element={<HomePage />} />
               <Route path="/blog/:slug" element={<BlogPage />} />

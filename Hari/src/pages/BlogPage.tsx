@@ -1,59 +1,73 @@
-import { useParams } from "react-router-dom";
+import React from "react";
+import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@apollo/client";
 import { GET_BLOG } from "../graphql/queries";
-import { FaCalendarAlt, FaSpinner } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { FaCalendarAlt, FaArrowLeft } from "react-icons/fa";
 
-const BlogPage = () => {
-  const { slug } = useParams();
+const BlogPage: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
   const { loading, error, data } = useQuery(GET_BLOG, { variables: { slug } });
 
-  if (loading)
+  if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen text-cyan-400 text-2xl">
-        <FaSpinner className="animate-spin mr-2" /> Loading...
+      <div className="flex justify-center items-center min-h-screen bg-black text-neutral-400 font-mono text-xs">
+        Loading article...
       </div>
     );
+  }
 
-  if (error)
+  if (error || !data?.blog) {
     return (
-      <p className="text-center text-red-500 mt-8">
-        ❌ Error: {error.message}
-      </p>
+      <div className="min-h-screen bg-black text-white flex flex-col justify-center items-center p-6">
+        <div className="p-6 rounded-2xl bg-neutral-950 border border-neutral-800 text-center max-w-md">
+          <h2 className="text-base font-semibold text-white mb-2">Article Not Found</h2>
+          <p className="text-xs text-neutral-400 font-mono mb-6">
+            The requested article could not be loaded or doesn't exist.
+          </p>
+          <Link
+            to="/display"
+            className="px-4 py-2 rounded-lg bg-white text-black font-medium text-xs hover:bg-neutral-200 transition-colors"
+          >
+            Back to Articles
+          </Link>
+        </div>
+      </div>
     );
+  }
 
   const { title, content, publishedAt } = data.blog;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="max-w-3xl mx-auto sm:px-8 px-4 sm:py-12 py-6 bg-black/60 backdrop-blur-lg shadow-lg border border-cyan-500 rounded-xl text-white relative mt-10"
-    >
-      {/* Glowing Neon Effect */}
-      <div className="absolute inset-0 bg-cyan-500 opacity-20 blur-3xl rounded-xl"></div>
+    <div className="min-h-screen bg-black bg-texture-dots text-white pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto">
+        
+        {/* Back Link */}
+        <Link
+          to="/display"
+          className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400 hover:text-white transition-colors mb-8"
+        >
+          <FaArrowLeft size={10} />
+          <span>ALL ARTICLES</span>
+        </Link>
 
-      <h1 className="text-4xl sm:text-5xl font-extrabold text-cyan-400 mb-6 drop-shadow-lg">
-        {title}
-      </h1>
+        {/* Article Container */}
+        <article className="p-8 sm:p-12 rounded-2xl bg-neutral-950/70 border border-neutral-800">
+          <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-4">
+            <FaCalendarAlt size={12} />
+            <span>Published {new Date(publishedAt).toLocaleDateString()}</span>
+          </div>
 
-      <div className="flex items-center text-gray-300 mb-6">
-        <FaCalendarAlt className="mr-2 text-cyan-300" />
-        <span className="hover:text-cyan-400 transition duration-300">
-          Published: {new Date(publishedAt).toLocaleDateString()}
-        </span>
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-8">
+            {title}
+          </h1>
+
+          <div className="text-neutral-300 text-base leading-relaxed space-y-4 pt-6 border-t border-neutral-850">
+            <p className="whitespace-pre-line">{content}</p>
+          </div>
+        </article>
+
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.7 }}
-        className="prose prose-lg text-gray-300 leading-relaxed hover:text-cyan-300 transition duration-300"
-      >
-        <p>{content}</p>
-      </motion.div>
-    </motion.article>
+    </div>
   );
 };
 

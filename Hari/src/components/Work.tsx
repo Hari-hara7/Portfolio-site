@@ -1,41 +1,27 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { FaGithub, FaExternalLinkAlt, FaEye, FaStar, FaCode } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { FaGithub, FaExternalLinkAlt, FaEye, FaArrowRight } from "react-icons/fa";
 
-import project1Image from "../assets/we4tech.jpg";
-import project2Image from "../assets/globallane.jpg";
-import project3Image from "../assets/designgrid-BoOHbFyy.jpg";
-import project4Image from "../assets/skillcrafters.jpg";
 import project5Image from "../assets/academicpal.png";
-import project6Image from "../assets/acm.jpg";
-import project7Image from "../assets/aikyam1.png";
 import crypto from "../assets/cryptotracker.png";
-import annaraksha from "../assets/annaraksha.png";
-import game from "../assets/gamestore.png";
-import codecrash from "../assets/codecrash.png";
-import mallannahair from "../assets/mallanna.png";
-import campusleave from '../assets/leave.png';//Hari/src/assets/Phishguard.jpg
-import intership from '../assets/internship.png';
-import phishguard from '../assets/Phishguard.jpg';//Hari/src/assets/synapsedb.jpeg
-import agroconnect from '../assets/agropulse.jpeg';//Hari/src/assets/agropulse.jpeg
-import synapsedb from '../assets/synapsedb.jpeg';
-import querify from '../assets/querifyai.jpeg';//Hari/src/assets/querifyai.jpeg
+import agroconnect from "../assets/agropulse.jpeg";
+import querify from "../assets/querifyai.jpeg";
+import synapsedb from "../assets/synapsedb.jpeg";
+
+interface Project {
+  title: string;
+  description: string;
+  image: string;
+  github: string;
+  preview: string;
+  views: number;
+  featured: boolean;
+  tech: string[];
+}
 
 const Work: React.FC = () => {
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const [projects, setProjects] = useState([
-     {
+  const [projects] = useState<Project[]>([
+    {
       title: "Academic Pal",
       description:
         "A platform offering notes and resources for B.Tech students, organized by year and branch.",
@@ -44,367 +30,169 @@ const Work: React.FC = () => {
       preview: "https://academicpal.in/",
       views: 500,
       featured: true,
-      tech: ["Nextjs 15", "Supabase", "MongoDB"]
-    }
-,
+      tech: ["Nextjs 15", "Supabase", "MongoDB"],
+    },
     {
       title: "Crypto Tracker",
       description:
         "A real-time cryptocurrency tracking platform utilizing the CoinGecko API to provide live market data, price updates, and historical trends.",
-      image: crypto, 
-      github: "https://github.com/Hari-hara7/Crypto.git", 
+      image: crypto,
+      github: "https://github.com/Hari-hara7/Crypto.git",
       preview: "https://crypto-beta-five.vercel.app/",
       views: 750,
       featured: true,
-      tech: ["React", "API", "CSS"]
+      tech: ["React", "API", "CSS"],
     },
     {
-  title: "AgroConnect",
-  description:
-    "A modern agricultural marketplace platform designed to empower farmers by providing real-time market prices, demand insights, and direct buyer connections. Built to eliminate middlemen, ensure fair pricing, and help farmers make informed decisions on when and where to sell their produce.",
-  image: agroconnect,
-  github: "https://github.com/Hari-hara7/Trikernel.git",
-  preview: "https://trikernel-fn61.vercel.app/",
-  views: 0,
-  featured: true,
-  tech: ["T3 Stack", "Next.js", "TypeScript", "Prisma", "Neon DB", "Tailwind CSS"]
-}
-,
-{
-  title: "Querify AI",
-  description:
-    "An AI-powered Natural Language to SQL platform that transforms plain English questions into safe, optimized PostgreSQL queries. Built for data analysts and developers, it delivers instant query execution, interactive data visualizations, and smart schema awareness without requiring SQL expertise.",
-    image: querify,
-
-  github: "https://github.com/Hari-hara7/querify-ai.git",
-  preview: "https://github.com/Hari-hara7/querify-ai.git",
-  views: 0,
-  featured: true,
-  tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Google Gemini AI", "Charts"]
-},
-  {
-  title: "SynapseDB",
-  description:
-    "A hybrid AI-powered database query system that bridges structured SQL databases with semantic document search. SynapseDB enables natural language queries across PostgreSQL data and embedded documents, combining AI-driven SQL generation with vector-based retrieval for unified data access.",
-  image: synapsedb,
-  github: "https://github.com/Hari-hara7/SynapseDB.git",
-  preview: "https://github.com/Hari-hara7/SynapseDB.git",
-  views: 0,
-  featured: true,
-  tech: ["Next.js", "TypeScript", "PostgreSQL", "Vector Embeddings", "AI", "Prisma"]
-},
-
-   
- 
+      title: "AgroConnect",
+      description:
+        "A modern agricultural marketplace platform designed to empower farmers by providing real-time market prices, demand insights, and direct buyer connections. Built to eliminate middlemen, ensure fair pricing, and help farmers make informed decisions on when and where to sell their produce.",
+      image: agroconnect,
+      github: "https://github.com/Hari-hara7/Trikernel.git",
+      preview: "https://trikernel-fn61.vercel.app/",
+      views: 0,
+      featured: true,
+      tech: ["T3 Stack", "Next.js", "TypeScript", "Prisma", "Neon DB", "Tailwind CSS"],
+    },
+    {
+      title: "Querify AI",
+      description:
+        "An AI-powered Natural Language to SQL platform that transforms plain English questions into safe, optimized PostgreSQL queries. Built for data analysts and developers, it delivers instant query execution, interactive data visualizations, and smart schema awareness without requiring SQL expertise.",
+      image: querify,
+      github: "https://github.com/Hari-hara7/querify-ai.git",
+      preview: "https://github.com/Hari-hara7/querify-ai.git",
+      views: 0,
+      featured: true,
+      tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Google Gemini AI", "Charts"],
+    },
+    {
+      title: "SynapseDB",
+      description:
+        "A hybrid AI-powered database query system that bridges structured SQL databases with semantic document search. SynapseDB enables natural language queries across PostgreSQL data and embedded documents, combining AI-driven SQL generation with vector-based retrieval for unified data access.",
+      image: synapsedb,
+      github: "https://github.com/Hari-hara7/SynapseDB.git",
+      preview: "https://github.com/Hari-hara7/SynapseDB.git",
+      views: 0,
+      featured: true,
+      tech: ["Next.js", "TypeScript", "PostgreSQL", "Vector Embeddings", "AI", "Prisma"],
+    },
   ]);
 
-  const updateViewCount = (title: string) => {
-    const updatedProjects = projects.map((project) => {
-      if (project.title === title) {
-        return { ...project, views: (project.views || 0) + 1 };
-      }
-      return project;
-    });
-
-    setProjects(updatedProjects);
-
-    const updatedViews = updatedProjects.reduce((acc, project) => {
-      acc[project.title] = project.views || 0;
-      return acc;
-    }, {} as Record<string, number>);
-    localStorage.setItem("projectViews", JSON.stringify(updatedViews));
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 12,
-      }
-    }
-  };
-
-  const floatingAnimation = {
-    animate: {
-      y: [0, -20, 0],
-      transition: {
-        duration: 3,
-        ease: "easeInOut",
-        repeat: Infinity,
-      }
-    }
-  };
-
   return (
-    <section id="work" className="relative min-h-screen overflow-hidden bg-black">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        {/* Grid Pattern */}
-        <div 
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.5) 1px, transparent 0)`,
-            backgroundSize: '50px 50px',
-            transform: `translateY(${scrollY * 0.5}px)`
-          }}
-        />
+    <section id="work" className="py-24 px-4 sm:px-6 lg:px-8 bg-black bg-texture-dots border-t border-neutral-800">
+      <div className="max-w-7xl mx-auto">
         
-        {/* Floating Particles */}
-        <div className="absolute inset-0">
-          {[...Array(25)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-cyan-400 rounded-full opacity-60"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -100, 0],
-                opacity: [0.6, 0.2, 0.6],
-                scale: [1, 1.5, 1],
-              }}
-              transition={{
-                duration: 3 + Math.random() * 2,
-                repeat: Infinity,
-                delay: Math.random() * 2,
-              }}
-            />
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-16 pb-6 border-b border-neutral-800">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-2">
+              02 // Featured Engineering
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans">
+              Selected Projects
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-neutral-400 max-w-md">
+            Production-grade web systems, agricultural marketplaces, and AI-driven database utilities.
+          </p>
+        </div>
+
+        {/* New Pattern Cards Grid with Images & Gray Borders */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project, idx) => (
+            <div
+              key={idx}
+              className={`group flex flex-col justify-between rounded-2xl bg-neutral-950/70 border border-neutral-800 hover:border-neutral-700 transition-all duration-300 overflow-hidden ${
+                idx === 0 ? "md:col-span-2 lg:col-span-1" : ""
+              }`}
+            >
+              <div>
+                {/* Image Container with subtle hover zoom */}
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-900 border-b border-neutral-800">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                  
+                  {/* Status / Views Badge */}
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md border border-neutral-800 text-[10px] font-mono text-neutral-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
+                    <span>{project.featured ? "Featured" : "Project"}</span>
+                    {project.views > 0 && (
+                      <span className="flex items-center gap-1 ml-1 pl-1 border-l border-neutral-700 text-neutral-400">
+                        <FaEye size={9} />
+                        {project.views}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Content Area */}
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-white tracking-tight mb-2 group-hover:text-neutral-200 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed line-clamp-3 mb-6">
+                    {project.description}
+                  </p>
+
+                  {/* Tech Tag Pills with Gray Borders */}
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {project.tech.map((tag, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800/80 text-[11px] font-mono text-neutral-400"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons: Solid White Button + Dark Button with Gray Border */}
+              <div className="p-6 pt-0 flex items-center gap-3">
+                {project.preview && (
+                  <a
+                    href={project.preview}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 active:scale-[0.98] transition-all shadow-sm"
+                  >
+                    <span>Live Preview</span>
+                    <FaExternalLinkAlt size={10} />
+                  </a>
+                )}
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 active:scale-[0.98] transition-all text-xs font-mono"
+                  aria-label="GitHub Repository"
+                >
+                  <FaGithub size={14} />
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
           ))}
         </div>
 
-        {/* Gradient Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500/30 rounded-full filter blur-3xl opacity-70 animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-500/30 rounded-full filter blur-3xl opacity-70 animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/20 rounded-full filter blur-3xl opacity-50 animate-pulse" style={{ animationDelay: '2s' }} />
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 py-16 px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          className="max-w-7xl mx-auto text-center"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {/* Status Badge */}
-          <motion.div 
-            variants={itemVariants}
-            className="inline-flex items-center px-4 py-2 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-medium mb-8 backdrop-blur-sm"
+        {/* View All CTA */}
+        <div className="mt-14 flex justify-center">
+          <Link
+            to="/work"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-white font-medium text-sm hover:bg-neutral-850 transition-all"
           >
-            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-2" />
-            Showcase of My Work 
-          </motion.div>
+            <span>View All Architecture Details</span>
+            <FaArrowRight size={12} />
+          </Link>
+        </div>
 
-          {/* Main Heading */}
-          <motion.div variants={itemVariants}>
-            <motion.h2
-              className="text-5xl sm:text-6xl lg:text-7xl font-bold font-orbitron leading-tight mb-8"
-              {...floatingAnimation}
-            >
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">
-                My Work
-              </span>
-            </motion.h2>
-          </motion.div>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto mb-12"
-          >
-            Here are some projects I've worked on recently. Each project represents a unique challenge
-            and showcases different technologies and creative solutions.
-          </motion.p>
-
-          {/* Projects Grid */}
-          <motion.div 
-            variants={containerVariants}
-            className="mt-12 grid gap-6 sm:gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 font-Quattrocento"
-          >
-            {projects.map((project, index) => (
-              <ScrollCard
-                key={index}
-                project={project}
-                index={index}
-                onClick={() => updateViewCount(project.title)}
-                isHovered={hoveredCard === index}
-                onMouseEnter={() => setHoveredCard(index)}
-                onMouseLeave={() => setHoveredCard(null)}
-              />
-            ))}
-          </motion.div>
-
-          {/* Action Button */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-16 flex justify-center"
-          >
-            <Link
-              to="/work"
-              className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white transition-all duration-300 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl hover:from-cyan-600 hover:to-blue-700 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/25 backdrop-blur-sm"
-            >
-              <FaCode className="mr-2 group-hover:rotate-12 transition-transform duration-300" />
-              More Projects
-              <HiSparkles className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </Link>
-          </motion.div>
-        </motion.div>
       </div>
     </section>
-  );
-};
-
-const ScrollCard = ({
-  project,
-  index,
-  onClick,
-  isHovered,
-  onMouseEnter,
-  onMouseLeave,
-}: {
-  project: any;
-  index: number;
-  onClick: () => void;
-  isHovered: boolean;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
-}) => {
-  const { ref, inView } = useInView({
-    threshold: 0.2,
-    triggerOnce: true,
-  });
-
-  const cardVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 12,
-        delay: index * 0.1,
-      }
-    }
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      variants={cardVariants}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
-      whileHover={{ scale: 1.03, y: -5 }}
-      onClick={onClick}
-      className={`group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-300 ${
-        isHovered 
-          ? "border-2 border-cyan-500 shadow-2xl shadow-cyan-500/20" 
-          : "border border-white/10 hover:border-cyan-500/50"
-      } bg-black/40 backdrop-blur-sm hover:bg-black/60`}
-    >
-      {/* Featured Badge */}
-      {project.featured && (
-        <div className="absolute top-4 right-4 z-10">
-          <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-xs font-bold px-2 py-1 rounded-full flex items-center">
-            <FaStar className="mr-1" />
-            Featured
-          </div>
-        </div>
-      )}
-
-      {/* Image Container */}
-      <div className="relative overflow-hidden">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-48 sm:h-52 object-cover transition-transform duration-300 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-        
-        {/* Tech Stack Overlay */}
-        <div className="absolute bottom-4 left-4 right-4">
-          <div className="flex flex-wrap gap-2">
-            {project.tech?.slice(0, 3).map((tech: string, techIndex: number) => (
-              <span
-                key={techIndex}
-                className="px-2 py-1 bg-white/20 backdrop-blur-sm text-white text-xs rounded-full border border-white/30"
-              >
-                {tech}
-              </span>
-            ))}
-            {project.tech?.length > 3 && (
-              <span className="px-2 py-1 bg-cyan-500/20 backdrop-blur-sm text-cyan-400 text-xs rounded-full border border-cyan-500/30">
-                +{project.tech.length - 3}
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-6">
-        <div className="flex items-start justify-between mb-3">
-          <h3 className="text-xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 font-orbitron group-hover:from-cyan-300 group-hover:to-blue-400 transition-all duration-300">
-            {project.title}
-          </h3>
-          <div className="flex items-center text-gray-400 text-sm ml-2">
-            <FaEye className="mr-1" />
-            <span>{project.views || 0}</span>
-          </div>
-        </div>
-
-        <p className="text-gray-300 text-sm leading-relaxed mb-4 line-clamp-3">
-          {project.description}
-        </p>
-
-        {/* Action Buttons */}
-        <div className="flex gap-3">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-sm rounded-xl transition-all duration-300 hover:scale-105 backdrop-blur-sm border border-white/20 hover:border-white/40"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <FaGithub />
-            GitHub
-          </a>
-          <a
-            href={project.preview}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-sm rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/25"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <FaExternalLinkAlt />
-            Preview
-          </a>
-        </div>
-      </div>
-
-      {/* Hover Glow Effect */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 rounded-2xl" />
-      </div>
-    </motion.div>
   );
 };
 

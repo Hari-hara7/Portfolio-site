@@ -1,0 +1,10 @@
+declare module "*.png";
+declare module "*.jpg";
+declare module "*.jpeg";
+declare module "*.webp";
+declare module "*.svg";
+declare module "*.pdf";
+declare module "*.jsx";
+declare module "./Chatbot";
+declare module "../components/Chatbot";
+declare module "three";

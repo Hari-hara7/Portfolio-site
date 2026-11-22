@@ -1,9 +1,9 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useMutation } from "@apollo/client";
 import { CREATE_BLOG } from "../graphql/mutations";
-import { FaHeading, FaAlignLeft, FaRegFileAlt, FaCheckCircle } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
-const CreateBlogPage = () => {
+const CreateBlogPage: React.FC = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [excerpt, setExcerpt] = useState("");
@@ -11,13 +11,13 @@ const CreateBlogPage = () => {
 
   const [createBlog, { loading, error }] = useMutation(CREATE_BLOG);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       await createBlog({
         variables: { title, content, excerpt, status },
       });
-      alert("Blog created successfully!");
+      alert("Entry created successfully!");
       setTitle("");
       setContent("");
       setExcerpt("");
@@ -28,58 +28,76 @@ const CreateBlogPage = () => {
   };
 
   return (
-    <section className="flex justify-center items-center min-h-screen bg-gradient-to-br from-black via-gray-900 to-gray-800">
-      <div className="w-full max-w-lg bg-gray-900 bg-opacity-90 p-8 rounded-2xl shadow-2xl backdrop-blur-lg border border-gray-700">
-        <h1 className="text-3xl font-bold text-white text-center mb-6">
-          ✍️ Create a New Blog
-        </h1>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Title Field */}
-          <div className="relative">
-            <FaHeading className="absolute left-3 top-3 text-gray-400" />
+    <div className="min-h-screen bg-black bg-texture-dots text-white pt-24 pb-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+      <div className="w-full max-w-xl p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800">
+        <div className="flex items-center justify-between pb-6 mb-6 border-b border-neutral-850">
+          <div>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block mb-1">
+              EDITOR
+            </span>
+            <h1 className="text-xl font-bold text-white tracking-tight">
+              Create New Article Entry
+            </h1>
+          </div>
+          <Link
+            to="/display"
+            className="text-xs font-mono text-neutral-400 hover:text-white transition-colors"
+          >
+            Cancel
+          </Link>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+              Article Title *
+            </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
-              placeholder="Blog Title"
-              className="w-full pl-10 pr-3 py-2 bg-gray-800 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition duration-300"
+              placeholder="e.g. Architecting Scalable Next.js 15 Applications"
+              className="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
             />
           </div>
 
-          {/* Excerpt Field */}
-          <div className="relative">
-            <FaAlignLeft className="absolute left-3 top-3 text-gray-400" />
+          <div>
+            <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+              Short Summary / Excerpt *
+            </label>
             <input
               type="text"
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               required
-              placeholder="Short Excerpt"
-              className="w-full pl-10 pr-3 py-2 bg-gray-800 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300"
+              placeholder="Brief 1-2 sentence overview for the index card"
+              className="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
             />
           </div>
 
-          {/* Content Field */}
-          <div className="relative">
-            <FaRegFileAlt className="absolute left-3 top-3 text-gray-400" />
+          <div>
+            <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+              Full Content *
+            </label>
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
               required
-              placeholder="Write your blog content..."
-              rows="5"
-              className="w-full pl-10 pr-3 py-2 bg-gray-800 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300"
-            ></textarea>
+              rows={8}
+              placeholder="Write Markdown or article text here..."
+              className="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors resize-none"
+            />
           </div>
 
-          {/* Status Dropdown */}
-          <div className="relative">
-            <FaCheckCircle className="absolute left-3 top-3 text-gray-400" />
+          <div>
+            <label className="block text-xs font-mono text-neutral-400 mb-1.5 uppercase">
+              Publication Status
+            </label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full pl-10 pr-3 py-2 bg-gray-800 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 transition duration-300"
+              className="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neutral-500 transition-colors"
             >
               <option value="DRAFT">Draft</option>
               <option value="PUBLISHED">Published</option>
@@ -87,23 +105,22 @@ const CreateBlogPage = () => {
             </select>
           </div>
 
-          {/* Submit Button */}
+          {error && (
+            <p className="text-xs font-mono text-red-400 p-3 rounded-lg bg-red-950/40 border border-red-800">
+              Error creating article: {error.message}
+            </p>
+          )}
+
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold shadow-lg hover:from-purple-600 hover:to-pink-600 transition duration-300 transform hover:scale-105 disabled:opacity-50"
+            className="w-full py-3 rounded-lg bg-white text-black font-semibold text-sm hover:bg-neutral-200 active:scale-[0.98] transition-all disabled:opacity-50 shadow-sm mt-4"
           >
-            {loading ? "Submitting..." : "🚀 Create Blog"}
+            {loading ? "Publishing..." : "Publish Article"}
           </button>
         </form>
-
-        {error && (
-          <p className="mt-4 text-center text-sm text-red-500 animate-pulse">
-            ❌ Error: {error.message}
-          </p>
-        )}
       </div>
-    </section>
+    </div>
   );
 };
 

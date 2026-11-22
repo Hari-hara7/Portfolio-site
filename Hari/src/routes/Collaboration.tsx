@@ -1,121 +1,138 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import TerminalAnimation from "./TerminalAnimation";
+import React from "react";
+import { Link } from "react-router-dom";
+import { FaHandshake, FaCode, FaLaptopCode, FaRocket, FaUsers, FaArrowRight } from "react-icons/fa";
 import Chatbot from "./Chatbot";
-import { FaHandshake, FaCode, FaLaptopCode, FaRocket, FaBriefcase, FaUsers } from "react-icons/fa";
 
 import isCodin from "../assets/iscodin.png";
 import finiteLoop from "../assets/finiteloopoffer.jpg";
 import hackathon from "../assets/team.jpg";
 import we4tech from "../assets/startup.jpg";
-import freelance from "../assets/freelance.jpg";
-import { ScrollProgress } from "../components/magicui/scroll-progress";
 
-const collaborations = [
+const allCollaborations = [
   {
     title: "Partner at IS-COD.IN",
-    description: "Collaborated with IS-COD.IN, a leading domain service provider, delivering valuable insights and strategies.",
-    icon: <FaHandshake />,
+    role: "Strategic Partner & Hosting",
+    description: "Collaborated with IS-COD.IN, a premier domain and cloud hosting provider, supporting strategic infrastructure deployment and digital growth.",
     image: isCodin,
-  },
-  {
-    title: "Finite Loop Club",
-    description: "Received an offer to work with the Finite Loop Club, contributing to innovative coding projects and mentorship initiatives.",
-    icon: <FaCode />,
-    image: finiteLoop,
-  },
-  {
-    title: "Hackathon Team Member",
-    description: "Worked as a vital member of a hackathon team, developing creative solutions to complex challenges.",
-    icon: <FaLaptopCode />,
-    image: hackathon,
+    icon: <FaHandshake className="text-white" />,
   },
   {
     title: "Developer at We4Tech Agency",
-    description: "Started a tech startup with friends, working as a developer to build innovative solutions and scale the business effectively.",
-    icon: <FaRocket />,
+    role: "Founding Developer",
+    description: "Co-founded and engineered client projects at We4Tech, building bespoke web applications, interactive landing pages, and API integrations.",
     image: we4tech,
+    icon: <FaRocket className="text-white" />,
   },
-  
   {
-    title: "ACM Club",
-    description: "Joined the ACM Club with an offer to work on impactful projects, advancing knowledge in algorithms and programming.",
-    icon: <FaUsers />,
-    image: null,
+    title: "Finite Loop Club Member",
+    role: "Club Contributor",
+    description: "Joined the Finite Loop Club at NMAMIT, actively mentoring junior engineers and contributing to club open-source initiatives.",
+    image: finiteLoop,
+    icon: <FaCode className="text-white" />,
+  },
+  {
+    title: "Hackathon Team Core Member",
+    role: "Full-Stack Specialist",
+    description: "Formed high-performance sprint teams across national level hackathons, delivering full-stack architectures and functional prototypes in under 36 hours.",
+    image: hackathon,
+    icon: <FaLaptopCode className="text-white" />,
+  },
+  {
+    title: "ACM Club NMAMIT",
+    role: "Website Engineering",
+    description: "Maintained the technical infrastructure and member registry systems for the Association for Computing Machinery student chapter.",
+    icon: <FaUsers className="text-white" />,
   },
 ];
 
-const Collaboration = () => {
-  const [showContactPage, setShowContactPage] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowContactPage(true);
-    }, 14000); // 14-second delay for terminal animation
-
-    return () => clearTimeout(timer);
-  }, []);
-
+const CollaborationRoute: React.FC = () => {
   return (
-    <div className="bg-gradient-to-b from-black to-gray-900 py-20 px-6 sm:px-12 text-white font-roboto min-h-screen">
-        <ScrollProgress className="fixed top-0 left-0 w-full h-1 bg-cyan-500 z-50" />
+    <div className="min-h-screen bg-black bg-texture-dots text-white pt-24 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        {!showContactPage ? (
-          <TerminalAnimation />
-        ) : (
-          <>
-            <motion.h2
-              className="text-4xl md:text-5xl font-extrabold text-center bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-green-500 font-orbitron"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-            >
-              My Collaborations
-            </motion.h2>
-            <p className="text-lg md:text-xl text-gray-300 text-center mt-4 font-Quattrocento">
-              A showcase of partnerships, team efforts, and professional collaborations I've been proud to contribute to.
-            </p>
+        
+        {/* Breadcrumb */}
+        <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 mb-6">
+          <Link to="/" className="hover:text-white transition-colors">HOME</Link>
+          <span>/</span>
+          <span className="text-neutral-300">COLLABORATION</span>
+        </div>
 
-            <motion.div
-              className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1 }}
+        {/* Page Header */}
+        <div className="pb-12 border-b border-neutral-800">
+          <span className="px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-400 inline-block mb-4">
+            ALLIANCES & ORGANIZATIONS
+          </span>
+          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white">
+            Collaborations & Communities
+          </h1>
+          <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-xl">
+            A history of cross-functional collaborations with agencies, technical clubs, and engineering teams.
+          </p>
+        </div>
+
+        {/* Collaborations Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 pt-12">
+          {allCollaborations.map((item, idx) => (
+            <div
+              key={idx}
+              className="flex flex-col justify-between rounded-2xl bg-neutral-950/70 border border-neutral-800 hover:border-neutral-700 transition-all duration-300 overflow-hidden group"
             >
-              {collaborations.map((collab, index) => (
-                <motion.div
-                  key={index}
-                  className="relative bg-gray-800 shadow-xl rounded-2xl overflow-hidden transform transition-transform duration-500 hover:scale-105"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500 to-green-400 opacity-10 hover:opacity-20 transition-opacity duration-300"></div>
-                  {collab.image && (
-                    <img src={collab.image} alt={collab.title} className="w-full h-40 object-cover rounded-t-2xl" />
-                  )}
-                  <div className="p-6 text-center">
-                    <div className="flex justify-center items-center text-cyan-400 text-4xl mb-4">
-                      {collab.icon}
-                    </div>
-                    <h3 className="text-xl font-semibold text-white font-orbitron">{collab.title}</h3>
-                    <p className="text-sm text-gray-300 mt-2 font-Quattrocento">{collab.description}</p>
-                    <motion.a
-                      href="#"
-                      className="mt-4 inline-block text-sm font-semibold text-cyan-400 underline hover:text-green-400 transition-colors"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      Learn More
-                    </motion.a>
+              <div>
+                {item.image && (
+                  <div className="aspect-video w-full overflow-hidden bg-neutral-900 border-b border-neutral-800">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </>
-        )}
-        <Chatbot />
+                )}
+
+                <div className="p-6">
+                  <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
+                    <span>{item.role}</span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-white tracking-tight mb-2 group-hover:text-neutral-200 transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-6">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-6 pt-0">
+                <Link
+                  to="/contact"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 text-xs transition-colors"
+                >
+                  <span>Connect Regarding Collaboration</span>
+                  <FaArrowRight size={10} />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-16 pt-8 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs font-mono text-neutral-500">
+            Have a project, startup idea, or open-source repo in mind? Let's connect.
+          </p>
+          <Link
+            to="/contact"
+            className="px-5 py-2.5 rounded-lg bg-white text-black font-medium text-xs hover:bg-neutral-200 transition-colors shadow-sm"
+          >
+            Start a Collaboration
+          </Link>
+        </div>
+
       </div>
+
+      <Chatbot />
     </div>
   );
 };
 
-export default Collaboration;
+export default CollaborationRoute;

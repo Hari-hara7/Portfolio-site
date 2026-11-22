@@ -1,406 +1,225 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
-import project1 from '../assets/we4techh.png';
-import { ScrollProgress } from "../components/magicui/scroll-progress";
+import React, { useState } from 'react';
+import { FaGithub, FaExternalLinkAlt, FaSearch, FaEye } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import Chatbot from "./Chatbot";
 
-import project2 from '../assets/acm.jpg';
-import project3 from '../assets/aikyam1.png';
-import project4 from '../assets/globallane.jpg';
-
-import project5 from '../assets/designgrid-BoOHbFyy.jpg';
-import  project6 from '../assets/skillcrafters.jpg';
-import project7 from '../assets/academicpal.png';
-import project8 from '../assets/academic2.0-CsQA-9Rp.jpg';
-import project9 from '../assets/hari.png';
-import project10 from '../assets/amar.png';
-import project11 from '../assets/bharath.png';
-import project12 from '../assets/chandras.png';
-import project13 from '../assets/abhinav.png';
-import project14 from '../assets/mahendra.png';
-import project15 from '../assets/dinesh.png';
-import project16 from '../assets/achyuth.png';
-import project17 from '../assets/kiran.png';
-import project18 from '../assets/devisri.png';
-import project19 from '../assets/gurucharan.png';
-import project20 from '../assets/achuthan.png';
-import project21 from '../assets/srinath.png';
-import project22 from '../assets/dheepesh.png';
-import project23 from '../assets/manojh.png';
-import project24 from '../assets/crypto.png';
+import project5Image from "../assets/academicpal.png";
 import crypto from "../assets/cryptotracker.png";
-import annaraksha from "../assets/annaraksha.png";
-import game from "../assets/gamestore.png";//Hari/src/assets/codecrash.png
-// Import other project images...
-import TerminalAnimation from './TerminalAnimation'; // Import your TerminalAnimation component
-import codecrash from "../assets/codecrash.png";//Hari/src/assets/mallanna.png
-import mallannahair from "../assets/mallanna.png";//Hari/src/assets/feedback4.png
-import feedbacksystem from "../assets/feedback4.png";//Hari/src/assets/leave.png
-import campusleave from '../assets/leave.png';//Hari/src/assets/Screenshot 2025-04-22 212924.png
-import mailingsystem from '../assets/Screenshot 2025-04-22 212924.png';//Hari/src/assets/expense.png
-import expenseTracker from "../assets/expense.png";//Hari/src/assets/hm.png
-import hospitalManagement from '../assets/hm.png';
+import agroconnect from "../assets/agropulse.jpeg";
+import querify from "../assets/querifyai.jpeg";
+import synapsedb from "../assets/synapsedb.jpeg";
 
-const projects = [
-  
+interface Project {
+  title: string;
+  description: string;
+  image: string;
+  github: string;
+  preview: string;
+  views: number;
+  featured: boolean;
+  tech: string[];
+  category: string;
+}
+
+const projects: Project[] = [
   {
-    title: 'CodeCrash',
+    title: "Academic Pal",
+    category: "EdTech & Web",
     description:
-      'A fast-paced coding platform where users solve coding challenges within 2 minutes. Built with **Next.js 15+**, **Prisma**, **NenoDB via PostgreSQL**, and **Tailwind CSS**.',
-    github: 'https://github.com/Hari-hara7/code-crash.git',
-    livePreview: 'https://code-crash-8tel.vercel.app/',
-    image: codecrash, 
-  }
-,
-{
-  title: 'CampusLeave',
-  description:
-    'A full-stack web app where students can apply for leave, and teachers/admins can view, accept, or reject requests. Built with the **MERN stack**, **TailwindCSS**, **Vite**, and **TypeScript**, offering a modern, clean UI.',
-  github: 'https://github.com/Hari-hara7/CampusLeave.git',
-  livePreview: 'https://campus-leave-74sx.vercel.app/',
-  image: campusleave, 
-
-},
-{
-  title: 'Student Expense Tracker',
-  description:
-    'A modern and responsive full-stack web app that helps students track their daily expenses with ease. Built to simplify expense management for students **MERN**.',
-  github: 'https://github.com/Hari-hara7/student-expense-tracker.git',
-  livePreview: 'https://student-expense-tracker-chi.vercel.app/',
-  image: expenseTracker, 
-}
-
-,
-{
-  title: 'Hospital Management System',
-  description:
-    'A modern hospital management platform built with **Firebase** and **React**. Admins can add/manage patient records, and patients can securely view their personal data.',
-  github: 'https://github.com/Hari-hara7/Hospital-managament.git',
-  livePreview: 'https://hospital-managament.vercel.app/',
-  image: hospitalManagement, 
-}
-,
-{
-  title: 'Mailing System',
-  description:
-    'A full-stack web application built with the **MERN stack** (MongoDB, Express, React, Node.js) to manage emergency contacts and send emails directly from the app. Users can store and manage contact details, and send emails to any contact.',
-  github: 'https://github.com/Hari-hara7/mailing-system.git',
-  livePreview: 'https://mailing-system-one.vercel.app/',
-  image: mailingsystem,
-}
-
-
-  ,
-  {
-  title: 'Feedback Management System',
-  description:
-    'A simple and user-friendly Feedback Management System that allows students to submit feedback or report problems regarding their teachers. Includes an admin panel for viewing feedback and a student dashboard for managing submissions. Built with **Vite**, **React**, **Tailwind CSS**, **MERN stack**, and a **RESTful API**.',
-  github: 'https://github.com/Hari-hara7/Studentform.git',
-  livePreview: 'https://studentform-two.vercel.app/',
-  image: feedbacksystem, 
-}
-,
-
-{
-  title: 'Mallanna HairStyles',
-  description:
-    'A salon management website built with **Vite**, **React**, **Firebase**, **Tailwind CSS**, and **TypeScript**. Features include salon booking, feedback system, worker management, and money management.',
-  github: 'https://github.com/Hari-hara7/Mallanna-HairStyles.git',
-  livePreview: 'https://mallanna-hairstyles.com/', 
-  image: mallannahair, 
-}
-,
-  {
-    title: 'We4Tech Agency',
-    description:
-      'Showcased services built with React, Vite, Framer Motion, CSS, Basin APIs, and Axios.',
-    github: 'https://github.com/Hari-hara7/we4tech-website-.git',
-    livePreview: 'https://we4tech.in/#/',
-    image: project1,
+      "A platform offering notes and resources for B.Tech students, organized by year and branch.",
+    image: project5Image,
+    github: "https://github.com/Hari-hara7/Academicpal--login.git",
+    preview: "https://academicpal.in/",
+    views: 500,
+    featured: true,
+    tech: ["Nextjs 15", "Supabase", "MongoDB"],
   },
   {
     title: "Crypto Tracker",
+    category: "Financial Analytics",
     description:
       "A real-time cryptocurrency tracking platform utilizing the CoinGecko API to provide live market data, price updates, and historical trends.",
-   
-    github: "https://github.com/Hari-hara7/Crypto.git", 
-    livePreview: "https://crypto-beta-five.vercel.app/", 
-   
-    image: crypto, 
+    image: crypto,
+    github: "https://github.com/Hari-hara7/Crypto.git",
+    preview: "https://crypto-beta-five.vercel.app/",
+    views: 750,
+    featured: true,
+    tech: ["React", "API", "CSS"],
   },
   {
-    title: "Anna Raksha",
+    title: "AgroConnect",
+    category: "Full Stack Marketplace",
     description:
-      "A food donation and distribution platform connecting donors with NGOs and individuals in need, ensuring efficient food management and reducing waste.",
-   
-    github: "https://github.com/Hari-hara7/anna-raksha.git", // Replace with actual GitHub repo link
-    livePreview: "https://anna-raksha-bmu9.vercel.app/", // Replace with actual deployment link
-
-    image: annaraksha,
+      "A modern agricultural marketplace platform designed to empower farmers by providing real-time market prices, demand insights, and direct buyer connections. Built to eliminate middlemen, ensure fair pricing, and help farmers make informed decisions on when and where to sell their produce.",
+    image: agroconnect,
+    github: "https://github.com/Hari-hara7/Trikernel.git",
+    preview: "https://trikernel-fn61.vercel.app/",
+    views: 0,
+    featured: true,
+    tech: ["T3 Stack", "Next.js", "TypeScript", "Prisma", "Neon DB", "Tailwind CSS"],
   },
   {
-    title: "Game Store",
+    title: "Querify AI",
+    category: "AI & Data Systems",
     description:
-      "An interactive and modern gaming marketplace that secured 1st place in the WebCraft competition. Features seamless navigation, latest game listings, and a sleek UI.",
-    
-    github: "https://github.com/Hari-hara7/Game-Store.git", 
-    livePreview: "https://game-store-beryl.vercel.app/", 
-    image: game,
+      "An AI-powered Natural Language to SQL platform that transforms plain English questions into safe, optimized PostgreSQL queries. Built for data analysts and developers, it delivers instant query execution, interactive data visualizations, and smart schema awareness without requiring SQL expertise.",
+    image: querify,
+    github: "https://github.com/Hari-hara7/querify-ai.git",
+    preview: "https://github.com/Hari-hara7/querify-ai.git",
+    views: 0,
+    featured: true,
+    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Google Gemini AI", "Charts"],
   },
   {
-    title: 'ACM Club Website',
+    title: "SynapseDB",
+    category: "AI & Data Systems",
     description:
-      'Official website for the ACM Club built with React, Vite, Framer Motion, CSS, Basin APIs, and Axios.',
-    github: 'https://github.com/Hari-hara7/ACM-Website2.git',
-    livePreview: 'https://acm-website2.vercel.app/',
-    image: project2,
-  },
-  {
-    title: 'Aikyam Quiz Website',
-    description:
-      'Fully secured quiz platform built with React, Vite, CSS, Axios, Framer Motion, and Basin APIs.',
-    github: 'https://github.com/Hari-hara7/Aakyam.git',
-    livePreview: 'https://aakyam.vercel.app/',
-    image: project3,
-  },
-  {
-    title: 'Global Lane Website',
-    description:
-      'Freelance project for importing/exporting agriculture products. Built with Bootstrap, HTML, CSS, JS, jQuery, and ClerkJS.',
-    github: 'https://github.com/global-lane',
-    livePreview: 'https://www.global-lane.com/',
-    image: project4 ,
-  },
-  {
-    title: 'Design Grid',
-    description:
-      'Website offering 3D and pattern designs, built with GSAP and Three.js.',
-    github: 'https://github.com/Hari-hara7/Design-grid.git',
-    livePreview: 'https://designgrid-two.vercel.app/',
-    image: project5,
-  },
-  {
-    title: 'Skill Crafters',
-    description:
-      'Roadmaps for different technologies, a premium site built with HTML, CSS, JS, and jQuery.',
-    github: 'https://github.com/Hari-hara7/skill-crafters-Website.git',
-    livePreview: 'https://skill-crafters.vercel.app/',
-    image: project6,
-  },
-  {
-    title: 'Academic Pal 1.0',
-    description:
-      'Resource hub for B.Tech students at NMAMIT, built with HTML, CSS, JS, jQuery, ClerkJS, and Basin APIs.',
-    github: 'https://github.com/Hari-hara7/Academicpal--login.git',
-    livePreview: 'https://academicpal.in/',
-    image: project7,
-  },
-  {
-    title: 'Academic Pal 2.0',
-    description:
-      'Redesigned Academic Pal with advanced UI, GSAP animations, and Three.js integrations.',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://academic-pal-v9t9.onrender.com/',
-    image: project8,
-  },
-  {
-    title: 'Crypto Learning Hub',
-    description:
-      'A comprehensive platform for learning about cryptocurrency and blockchain technology. Built with Next.js, TailwindCSS,TypeScript and integrated with the Gemini API for live data. It provides real-time crypto prices to enhance learning.',
-    github: 'https://github.com/Hari-hara7/crypto-learning-hub.git',
-    livePreview: 'https://crypto-learning-hub.vercel.app/',
-    image: project24, 
-  },
-  {
-    title: 'Hari',
-    description: 'Built with HTML, CSS, JS ',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://hari-portfolio-one.vercel.app/',
-    image: project9,
-  },
-  {
-    title: 'Amar Nadh Freelancing Website',
-    description: 'Built with HTML, CSS, Bootstrap, JS for a for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://amar-nadh.vercel.app/',
-    image: project10,
-  },
-  {
-    title: 'Bharath Yallale Freelancing Portfolio',
-    description: 'Built with Bootstrap, HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://y-bharath.vercel.app/',
-    image: project11,
-  },
-  {
-    title: 'Chandraas Freelancing Portfolio',
-    description: 'Built with HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://chandrahaas.vercel.app/',
-    image: project12,
-  },
-  {
-    title: 'Abhinav Reddy Freelancing Portfolio',
-    description: 'Built with HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://abhinavreddyportfolio.vercel.app/',
-    image:  project13,
-  },
-  {
-    title: 'Mahendra Varma Freelancing Portfolio',
-    description: 'Built with HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://mahendra-portfolio-five.vercel.app/',
-    image: project14,
-  },
-  {
-    title: 'Dinesh Freelancing Portfolio',
-    description: 'Built with Bulma, HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://l-dinesh.vercel.app/',
-    image: project15,
-  },
-  {
-    title: 'Achyuth Freelancing Portfolio',
-    description: 'Built with Bulma, HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://achyuth-zeta.vercel.app/',
-    image: project16,
-  },
-  {
-    title: 'Kiran Freelancing Portfolio',
-    description: 'Built with Tailwind CSS, HTML, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://r-kiran.vercel.app/',
-    image: project17,
-  },
-  {
-    title: 'Devi Sri Prasad Freelancing Portfolio',
-    description: 'Built with Bulma, HTML, CSS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://devi-sri-prasad.vercel.app/',
-    image: project18,
-  },
-  {
-    title: 'Guru Charan Freelancing Portfolio',
-    description: 'Built with Bootstrap, HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://s-guru-charan.vercel.app/',
-    image: project19,
-  },
-  {
-    title: 'Achuthans Freelancing Portfolio',
-    description: 'Built with Bootstrap, HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://achuthan.vercel.app/',
-    image: project20,
-  },
-  {
-    title: 'Srinath Freelancing Portfolio',
-    description: 'Built with Bulma, HTML, CSS, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://srinath.vercel.app/',
-    image: project21,
-  },
-  {
-    title: 'Dheepesh Freelancing Portfolio',
-    description: 'Built with Bulma, HTML, CSS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://dheepesh.vercel.app/',
-    image:project22,
-  },
-  {
-    title: 'Manojh Freelancing Portfolio',
-    description: 'Built with Bootstrap, HTML, JS for SRM student from Chennai..',
-    github: 'https://github.com/We4tech4-0',
-    livePreview: 'https://manojh-s.vercel.app/',
-    image: project23,
+      "A hybrid AI-powered database query system that bridges structured SQL databases with semantic document search. SynapseDB enables natural language queries across PostgreSQL data and embedded documents, combining AI-driven SQL generation with vector-based retrieval for unified data access.",
+    image: synapsedb,
+    github: "https://github.com/Hari-hara7/SynapseDB.git",
+    preview: "https://github.com/Hari-hara7/SynapseDB.git",
+    views: 0,
+    featured: true,
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Vector Embeddings", "AI", "Prisma"],
   },
 ];
 
-const Work: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(true);
+const WorkRoute: React.FC = () => {
+  const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 14000);
-
-    return () => clearTimeout(timer);
-  }, []);
+  const filteredProjects = projects.filter((p) => {
+    return (
+      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.tech.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()))
+    );
+  });
 
   return (
-    <section className="relative bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 py-20 px-4 lg:px-16 text-white">
-        <ScrollProgress className="fixed top-0 left-0 w-full h-1 bg-cyan-500 z-50" />
-      {isLoading ? (
-        <div className="flex justify-center items-center min-h-screen">
-          <TerminalAnimation />
+    <div className="min-h-screen bg-black bg-texture-dots text-white pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Breadcrumb */}
+        <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 mb-6">
+          <Link to="/" className="hover:text-white transition-colors">HOME</Link>
+          <span>/</span>
+          <span className="text-neutral-300">WORK</span>
         </div>
-      ) : (
-        <>
-          <h2 className="text-4xl md:text-6xl font-extrabold text-center bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-green-400 mt-12 font-orbitron">
-            My Projects
-          </h2>
-          <p className="text-lg mt-4 text-gray-300 text-center max-w-2xl mx-auto font-Quattrocento">
-            Explore some of my latest professional and personal projects crafted with passion and cutting-edge technologies.
-          </p>
 
-          <motion.div
-            className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-          >
-            {projects.map((project, index) => (
-              <motion.div
-                key={index}
-                className="relative group bg-opacity-80 bg-gradient-to-r from-cyan-500 to-green-400 rounded-2xl p-1 shadow-xl hover:shadow-2xl transition-shadow duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
-                initial={{ x: -200, opacity: 0 }}
-                whileInView={{ x: 0, opacity: 1 }}
-                transition={{ duration: 1, type: 'spring' }}
-              >
-                <div className="relative bg-gray-900 rounded-2xl overflow-hidden">
-                  <div className="relative w-full h-52 overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover rounded-t-2xl transform group-hover:scale-110 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-cyan-400 font-orbitron">{project.title}</h3>
-                    <p className="mt-2 text-gray-300 text-sm font-Quattrocento">{project.description}</p>
-                    <div className="mt-4 flex items-center space-x-4">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center space-x-2 px-4 py-2 text-sm text-gray-800 bg-gradient-to-r from-cyan-400 to-green-400 rounded-md shadow-md hover:scale-105 transition-transform"
-                      >
-                        <FaGithub />
-                        <span>GitHub</span>
-                      </a>
-                      <a
-                        href={project.livePreview}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center space-x-2 px-4 py-2 text-sm text-gray-800 bg-gradient-to-r from-green-400 to-cyan-400 rounded-md shadow-md hover:scale-105 transition-transform"
-                      >
-                        <FaExternalLinkAlt />
-                        <span>Live Preview</span>
-                      </a>
-                    </div>
+        {/* Page Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-neutral-800">
+          <div>
+            <span className="px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-400 inline-block mb-4">
+              FEATURED REPOSITORIES
+            </span>
+            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white">
+              Selected Projects
+            </h1>
+            <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-xl">
+              Production web architectures, real-time cryptocurrency trackers, agricultural platforms, and AI-powered database query engines.
+            </p>
+          </div>
+
+          {/* Search bar */}
+          <div className="relative w-full md:w-72">
+            <FaSearch className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-neutral-500 text-xs" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search stack, title..."
+              className="w-full bg-neutral-950 border border-neutral-800 rounded-lg pl-9 pr-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-600 transition-colors font-mono"
+            />
+          </div>
+        </div>
+
+        {/* Projects Grid with New Pattern Design */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-12">
+          {filteredProjects.map((project, idx) => (
+            <div
+              key={idx}
+              className="group flex flex-col justify-between rounded-2xl bg-neutral-950/70 border border-neutral-800 hover:border-neutral-700 transition-all duration-300 overflow-hidden"
+            >
+              <div>
+                {/* Image */}
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-900 border-b border-neutral-800">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                  
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md border border-neutral-800 text-[10px] font-mono text-neutral-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
+                    <span>{project.featured ? "Featured" : "Project"}</span>
+                    {project.views > 0 && (
+                      <span className="flex items-center gap-1 ml-1 pl-1 border-l border-neutral-700 text-neutral-400">
+                        <FaEye size={9} />
+                        {project.views}
+                      </span>
+                    )}
                   </div>
                 </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </>
-      )}
-    </section>
+
+                {/* Details */}
+                <div className="p-6">
+                  <div className="text-xs font-mono text-neutral-400 mb-2">
+                    {project.category}
+                  </div>
+                  <h3 className="text-xl font-semibold text-white tracking-tight mb-2 group-hover:text-neutral-200 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-6">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {project.tech.map((t, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800/80 text-[11px] font-mono text-neutral-400"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons: Solid White Button + Dark Button with Gray Border */}
+              <div className="p-6 pt-0 flex items-center gap-3">
+                {project.preview && (
+                  <a
+                    href={project.preview}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 active:scale-[0.98] transition-all shadow-sm"
+                  >
+                    <span>Live Preview</span>
+                    <FaExternalLinkAlt size={10} />
+                  </a>
+                )}
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 active:scale-[0.98] transition-all text-xs font-mono"
+                  aria-label="GitHub Repository"
+                >
+                  <FaGithub size={14} />
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+
+      <Chatbot />
+    </div>
   );
 };
 
-export default Work;
+export default WorkRoute;
