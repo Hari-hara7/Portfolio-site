@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FaCode, FaEnvelope, FaGithub, FaLinkedin, FaDownload, FaArrowRight } from 'react-icons/fa';
 import { Link } from "react-router-dom";
 import Chatbot from "./Chatbot";
-import MyImage from "../assets/7f1ea4e9-ef96-40da-990a-7157dd4d5cae.png";
+import MyImage from "../assets/IMG_2841.JPG.jpeg";//Hari/src/assets/IMG_2841.JPG.jpeg
 import Resume2 from "../assets/Hariharanath (2).pdf";
 
 const Hero: React.FC = () => {

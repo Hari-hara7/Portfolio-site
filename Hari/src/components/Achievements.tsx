@@ -18,7 +18,8 @@ import udhbav from "../assets/udhbav.jpg";
 import srinathon from "../assets/srinathon.jpg";
 import acethon from "../assets/{E65E4914-B61A-41D3-987C-C0A277A3CEE0}.png";
 import webcarft from "../assets/webcraft.jpg";
-import staloysius from "../assets/codesprint.jpeg";
+import staloysius from "../assets/codesprint.jpeg";//Hari/src/assets/WhatsApp Image 2026-11-25 at 11.52.45 PM.jpeg
+import nexus from "../assets/WhatsApp Image 2026-11-25 at 11.52.45 PM.jpeg";
 
 interface Achievement {
   title: string;
@@ -43,6 +44,16 @@ const achievements: Achievement[] = [
     certificate: sapHackfestCertificate,
     image: sapHackfestImage,
   },
+  {
+  title: "2nd Runner-Up - NEXUS Project Expo",
+  description:
+    "Secured 2nd Runner-Up position at NEXUS Project Expo organized by CSI NMAMIT, showcasing innovation, technical skills, and problem-solving through project development.",
+  year: "2026",
+  category: "Competition",
+  featured: true,
+  icon: <FaTrophy className="text-xl text-white" />,
+  image: nexus,
+},
   {
     title: "2nd Runner-Up - The Reality Hackathon",
     description:

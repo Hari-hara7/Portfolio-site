@@ -59,19 +59,19 @@ const AboutRoute: React.FC = () => {
     {
       degree: "B.Tech in Computer Science & Engineering (Full Stack)",
       institution: "NMAM Institute of Technology (NMAMIT)",
-      period: "2022 - 2026",
+      period: "2023 - 2027",
       score: "CGPA: 7.31 (as of 6th Sem) • Specializing in Full Stack Systems & Scalable Architectures",
     },
     {
       degree: "Intermediate (11th & 12th) - MPC",
       institution: "Sri Chaitanya College, Tirupati",
-      period: "2020 - 2022",
+      period: "2021 - 2023",
       score: "Score: 94.1% • Mathematics, Physics, Chemistry",
     },
     {
       degree: "Secondary School Certificate (Class 10)",
       institution: "Roots Public School, Ananthapuram",
-      period: "2019 - 2020",
+      period: "2021",
       score: "Score: 99.50%",
     },
   ];
