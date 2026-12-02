@@ -12,9 +12,10 @@ const Home: React.FC = () => {
     <div className="bg-black text-white min-h-screen">
       <Hero />
       <About />
+      <Achievements />
       <Work />
       <Skills />
-      <Achievements />
+      
       <Collaboration />
       <Contact />
     </div>
