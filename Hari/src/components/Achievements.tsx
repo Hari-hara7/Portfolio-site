@@ -38,7 +38,7 @@ const achievements: Achievement[] = [
     description:
       "My team won the Special Content track at SAP Hackfest, achieving Top 1 out of 5000 teams and 26,000 students at Coimbatore, Tamil Nadu. Recognized for creativity, innovation, and impactful content delivery.",
     year: "2025",
-    category: "Competition",
+    category: "Hackathon",
     featured: true,
     icon: <FaTrophy className="text-xl text-white" />,
     certificate: sapHackfestCertificate,
@@ -59,7 +59,7 @@ const achievements: Achievement[] = [
     description:
       "Achieved 2nd Runner-Up position in 'The Reality' hackathon organized by Udbhav at Nitte Professional Institute, demonstrating creativity and teamwork in solving real-world challenges.",
     year: "2025",
-    category: "Competition",
+    category: "Hackathon",
     featured: true,
     icon: <FaTrophy className="text-xl text-white" />,
     image: udhbav,
@@ -69,7 +69,7 @@ const achievements: Achievement[] = [
     description:
       "Secured 2nd place in Srinathon for two distinct problem statements, showcasing versatility, innovation, and strong problem-solving abilities.",
     year: "2025",
-    category: "Competition",
+    category: "Hackathon",
     featured: true,
     icon: <FaMedal className="text-xl text-white" />,
     image: srinathon,
@@ -89,7 +89,7 @@ const achievements: Achievement[] = [
     description:
       "Won 1st place in Acethon organized by the ACE Community, highlighting technical expertise, design thinking, and impactful project execution.",
     year: "2025",
-    category: "Competition",
+    category: "Hackathon",
     featured: true,
     icon: <FaMedal className="text-xl text-white" />,
     image: acethon,
@@ -99,7 +99,7 @@ const achievements: Achievement[] = [
     description:
       "Secured 1st place in the prestigious TechRangers Hackathon, showcasing innovation and technical excellence.",
     year: "2025",
-    category: "Competition",
+    category: "Hackathon",
     featured: true,
     icon: <FaTrophy className="text-xl text-white" />,
     certificate: Techrangerscertificate,
@@ -121,7 +121,7 @@ const achievements: Achievement[] = [
     description:
       "Selected among 50+ teams and ranked 1st in the top 10 teams in the regional round of the SAP Hackfest Hackathon. Team Name: EcoPreneurs.",
     year: "2024",
-    category: "Competition",
+    category: "Hackathon",
     featured: true,
     icon: <FaTrophy className="text-xl text-white" />,
     image: sap,
